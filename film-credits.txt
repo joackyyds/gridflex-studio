@@ -1,0 +1,41 @@
+GridFlex Studio 片头影像、声轨与使用许可
+核对日期  2026-12-11
+
+本片用六段实拍摄影解释计算负载、输电、电源结构和电量属性核验。各镜头拍摄于不同设施；没有客户现场、试点参与方或政府认证的指向。纸面特写用于说明逐项核账，未展示真实绿证。冷却塔的可见水汽不能直接用于测量排放。
+
+镜头                                              作者／发布者             使用许可
+00:00.00—00:03.25  Close Up of a CPU              MrColo                  Pexels License
+https://www.pexels.com/video/close-up-of-a-cpu-7140928/
+
+00:03.25—00:05.50  Blue Colored Cables            Dima Krivoy             Pexels License
+https://www.pexels.com/video/blue-colored-cables-1085656/
+
+00:05.50—00:11.00  Aerial Shot of Transmission Towers in a Rural Area
+                                                   cottonbro studio        Pexels License
+https://www.pexels.com/video/aerial-shot-of-transmission-towers-in-a-rural-area-9906462/
+
+00:11.00—00:13.25  Aerial Shot of a Coal Power Plant
+                                                   8 K                     Pexels License
+https://www.pexels.com/video/aerial-shot-of-a-coal-power-plant-6498493/
+
+00:13.25—00:16.50  Wind farm video                 Wikideas1               CC0 1.0 Universal
+作品为 2023 年拍摄的美国爱荷华州北部先锋草原风电场。
+https://commons.wikimedia.org/wiki/File:Wind_farm_video.webm
+
+00:16.50—00:22.00  Man Checking Company's Accounts
+                                                   Tima Miroshnichenko    Pexels License
+https://www.pexels.com/video/man-checking-company-s-accounts-5683795/
+
+离线使用许可说明
+
+Pexels License 允许免费使用和编辑上述摄影素材，包括用于网站、应用和商业宣传；署名可选，本片已列出摄影作者。不得将原样素材作为独立产品出售或在其他素材／壁纸平台再分发，不得以画面中的主体暗示背书，亦不得将素材用于商标或标志。含可识别人物的内容还须遵守对人物使用情境的限制。原始许可由 Pexels 发布。本片发行物是已剪辑、调色和配乐的合成短片。
+https://www.pexels.com/license/
+
+Wikideas1 为风电场录像选择 CC0 1.0 Universal。著作权人在法律允许的范围内放弃其作品中的版权及相关权利，允许复制、修改和商业分发，无须另行获得其许可。CC0 不处理第三方商标、肖像等独立权利。
+https://creativecommons.org/publicdomain/zero/1.0/
+
+后期与海报
+
+所有镜头经过选段、24 fps 剪接、曝光和色彩匹配。三个章节边界分别使用六帧叠化。第一镜头的调色帧同时用作离线海报。无素材原声。环境声、低音、转场发音、纸面摩擦质感与立体声混音均由本项目从正弦振荡器和滤波噪声合成，供本片随 GridFlex Studio 使用。无第三方音乐、采样、生成式图像或生成式视频。
+
+如另行分发本片或海报，请随附本说明以保留出处。项目中的 design-system/cinema/sources.json 另存逐镜原始下载地址、哈希值、音画时间线与取样位置。发布软件在播放时读取本地文件。

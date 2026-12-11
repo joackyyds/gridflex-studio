@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06080F">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231D7A56'/%3E%3Cpath d='M6 21l7-12v9l6-9v10l7-10' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <title>GridFlex Studio</title>
+  <style>
+    html {background:#06080f}
+    html[data-theme=light] {background:#faf9f5}
+    #launch-help {box-sizing:border-box;max-width:40rem;margin:12vh auto 0;padding:24px;color:#edf3f0;font:16px/1.65 system-ui,sans-serif}
+    #launch-help strong {display:block;font-size:25px;letter-spacing:-.03em}
+    #launch-help p {margin:.8em 0 0}
+    #launch-help [lang=en] {color:#afbcb8;font-size:15px}
+    html[data-theme=light] #launch-help {color:#192822}
+    html[data-theme=light] #launch-help [lang=en] {color:#475c53}
+    #root:not(:empty) + #launch-help, html:not(.launch-pending) .launch-status,
+    html.launch-pending:not(.launch-delayed) .launch-instructions {display:none}
+    html.launch-pending #launch-help {animation:launch-appear .18s ease-out .3s backwards}
+    @keyframes launch-appear {from {opacity:0} to {opacity:1}}
+    @media (prefers-reduced-motion:reduce) {html.launch-pending #launch-help {animation:none}}
+  </style>
+  <script>
+    (function () {
+      var page = document.documentElement
+      try { if (localStorage.getItem('gf-theme') === 'light') page.dataset.theme = 'light' } catch (error) {}
+      page.classList.add('launch-pending')
+      function showHelp() { page.classList.remove('launch-pending') }
+      window.addEventListener('error', showHelp, true)
+      window.addEventListener('unhandledrejection', showHelp)
+      window.setTimeout(function () { page.classList.add('launch-delayed') }, 10000)
+    })()
+  </script>
+  <script type="module" crossorigin src="./assets/app-Blnd9RL4.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/app-lIa3wtRj.css">
+</head>
+<body>
+  <div id="root"></div>
+  <section id="launch-help" aria-label="打开 GridFlex Studio">
+    <strong>GridFlex Studio</strong>
+    <p class="launch-status" role="status">正在载入工作区… <span lang="en">Loading workspace…</span></p>
+    <div class="launch-instructions">
+      <p>在手机上，请用 Safari 或 Chrome 打开部署后的 GridFlex 网址。聊天和文件应用的附件预览可能只显示本文。</p>
+      <p>如果已经通过网址打开，请确认浏览器允许 JavaScript，然后刷新页面。</p>
+      <p lang="en">Open the GridFlex website in Safari or Chrome. An attachment preview may show only these instructions. If you opened the website, enable JavaScript and reload.</p>
+    </div>
+  </section>
+</body>
+</html>

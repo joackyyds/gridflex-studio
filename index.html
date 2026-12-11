@@ -17,13 +17,14 @@
     html[data-theme=light] #launch-help [lang=en] {color:#475c53}
     #root:not(:empty) + #launch-help, html:not(.launch-pending) .launch-status,
     html.launch-pending:not(.launch-delayed) .launch-instructions {display:none}
-    html.launch-pending #launch-help {animation:launch-appear .18s ease-out .3s backwards}
-    @keyframes launch-appear {from {opacity:0} to {opacity:1}}
-    @media (prefers-reduced-motion:reduce) {html.launch-pending #launch-help {animation:none}}
+    #launch-help nav {display:flex;gap:12px;margin:16px 0}
+    #launch-help a {color:inherit;text-underline-offset:4px}
+    html.local-file #launch-help nav {display:none}
   </style>
   <script>
     (function () {
       var page = document.documentElement
+      if (location.protocol === 'file:') page.classList.add('local-file')
       try { if (localStorage.getItem('gf-theme') === 'light') page.dataset.theme = 'light' } catch (error) {}
       page.classList.add('launch-pending')
       function showHelp() { page.classList.remove('launch-pending') }
@@ -32,13 +33,14 @@
       window.setTimeout(function () { page.classList.add('launch-delayed') }, 10000)
     })()
   </script>
-  <script type="module" crossorigin src="./assets/app-Blnd9RL4.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/app-lIa3wtRj.css">
+  <script type="module" crossorigin src="./assets/app-ZnEl6lmM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/app-CjPPTfc4.css">
 </head>
 <body>
   <div id="root"></div>
   <section id="launch-help" aria-label="打开 GridFlex Studio">
     <strong>GridFlex Studio</strong>
+    <nav aria-label="入口"><a href="./mobile.html">手机片头</a><a href="#operations">进入工作区</a></nav>
     <p class="launch-status" role="status">正在载入工作区… <span lang="en">Loading workspace…</span></p>
     <div class="launch-instructions">
       <p>在手机上，请用 Safari 或 Chrome 打开部署后的 GridFlex 网址。聊天和文件应用的附件预览可能只显示本文。</p>

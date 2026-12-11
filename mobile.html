@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#06080f">
   <title>GridFlex Studio · 算电协同工作区</title>
+  <link rel="alternate" type="video/mp4" title="高清片头" href="./assets/gridflex-opening-mobile-DsV5oLx2.mp4">
   <style>
     * {box-sizing:border-box}
     html {color-scheme:dark;background:#06080f}
@@ -13,12 +14,16 @@
     header {display:flex;align-items:center;gap:12px;padding-bottom:24px;font-size:20px;letter-spacing:-.04em}
     header svg {width:30px;height:30px;color:#8be1b8}
     h1 {font-size:clamp(27px,5vw,44px);line-height:1.2;letter-spacing:-.04em;margin:0 0 24px}
-    video {display:block;width:100%;aspect-ratio:16/9;border:1px solid #36423f;border-radius:12px;background:#101c1c}
-    .screen {position:relative}
-    .screen button {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:12px 20px;border:1px solid #afccc3;border-radius:24px;background:#0c1a18ed;color:white;font:600 16px/1.2 system-ui;cursor:pointer}
+    video {display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid #36423f;border-radius:12px;background:#101c1c}
+    nav {display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+    nav a {display:inline-block;padding:10px 18px;border:1px solid #486456;border-radius:7px;background:#11251b;color:#edf8f1;text-decoration:none;font-weight:650}
+    nav a:first-child {border-color:transparent;background:#a6ebc8;color:#071910}
     footer {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:20px}
+    .quality {display:inline-flex;align-items:center;border:1px solid #455951;border-radius:7px;overflow:hidden}
+    .quality a {border:0;padding:8px 12px;background:transparent;color:#c5d0cb;font:inherit;font-size:14px;text-decoration:none}
+    .quality a[aria-current="true"] {background:#30463e;color:#fff}
+    .quality a:focus-visible {outline-offset:-3px}
     p {font-size:14px;color:#b6c7c1;margin:0}
-    a {display:inline-block;padding:10px 18px;border-radius:7px;background:#a6ebc8;color:#071910;text-decoration:none;font-weight:650}
     :focus-visible {outline:3px solid white;outline-offset:3px}
   </style>
 </head>
@@ -26,24 +31,49 @@
   <main>
     <header><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="m3 12 15-8 15 8-15 8z" fill="currentColor"/><path d="m4 18 14 7.5L32 18M4 24l14 7.5L32 24" stroke="currentColor" stroke-width="2.5"/></svg><b>GridFlex Studio</b></header>
     <h1>算电协同工作区</h1>
-    <div class="screen">
-      <video aria-label="GridFlex Studio 开场影片" controls playsinline preload="none" poster="./assets/poster-DdWL2eX1.webp" src="./assets/gridflex-opening-mobile-DsV5oLx2.mp4"></video>
-      <button hidden type="button">▶ 播放片头</button>
-    </div>
-    <footer><p>开场影片 · 22 秒</p><a href="./index.html#operations">进入工作区&nbsp; →</a></footer>
+    <nav aria-label="开始"><a href="./index.html#operations">进入工作区&nbsp; →</a><a id="play-film" href="./assets/gridflex-opening-stream-Du2ngl8u.mp4">▶ 播放片头</a></nav>
+    <video width="640" height="360" aria-label="GridFlex Studio 开场影片" playsinline preload="none" poster="./assets/poster-DdWL2eX1.webp"></video>
+    <footer><p>开场影片 · 22 秒</p><div class="quality" role="group" aria-label="片头画质">
+      <a href="./assets/gridflex-opening-stream-Du2ngl8u.mp4" aria-current="true">流畅</a>
+      <a href="./assets/gridflex-opening-mobile-DsV5oLx2.mp4" aria-current="false">高清</a>
+    </div></footer>
   </main>
   <script>
     var film = document.querySelector('video')
-    var playButton = document.querySelector('.screen button')
-    function retry() { playButton.hidden = false; playButton.textContent = '重试播放' }
-    playButton.hidden = false
-    playButton.addEventListener('click', function () {
+    var playLink = document.getElementById('play-film')
+    var choices = document.querySelectorAll('.quality a')
+    var resumeAt = 0
+    choices.forEach(function (choice) {
+      choice.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        if (playLink.href === choice.href) return
+        var continuePlaying = !film.paused
+        resumeAt = film.currentTime || resumeAt
+        choices.forEach(function (item) { item.setAttribute('aria-current', String(item === choice)) })
+        playLink.href = choice.href
+        playLink.textContent = '▶ 播放片头'
+        if (film.hasAttribute('src')) film.src = choice.href
+        if (continuePlaying) startFilm()
+      })
+    })
+    film.addEventListener('loadedmetadata', function () {
+      if (resumeAt > 0) { film.currentTime = resumeAt; resumeAt = 0 }
+    })
+    function retry() { playLink.textContent = '重试播放' }
+    function startFilm() {
+      if (!film.hasAttribute('src')) { film.src = playLink.href; film.controls = true }
       if (film.error) film.load()
-      playButton.hidden = true
       var attempt = film.play()
       if (attempt) attempt.catch(retry)
+    }
+    playLink.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      if (film.paused || film.error) startFilm(); else film.pause()
     })
-    film.addEventListener('playing', function () { playButton.hidden = true })
+    film.addEventListener('playing', function () { playLink.textContent = '暂停片头' })
+    film.addEventListener('pause', function () { if (!film.error) playLink.textContent = '▶ 播放片头' })
     film.addEventListener('error', retry)
     film.addEventListener('ended', function () { window.location.href = './index.html#operations' })
   </script>

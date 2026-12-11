@@ -1,4 +1,4 @@
-import{r as ha,j as w0}from"./app-ZnEl6lmM.js";/*! *****************************************************************************
+import{r as ha,j as w0}from"./Opening-mPM5fJl0.js";/*! *****************************************************************************
 Copyright (c) Microsoft Corporation.
 
 Permission to use, copy, modify, and/or distribute this software for any

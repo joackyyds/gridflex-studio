@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#06080f">
   <title>GridFlex Studio</title>
+  <script>
+    if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      location.replace('./index.html' + location.search + (location.hash || '#operations'))
+    }
+  </script>
+  <link id="film-hd" rel="alternate" type="video/mp4" href="./assets/gridflex-opening-mobile-DsV5oLx2.mp4">
   <style>.opening {
   position:fixed; inset:0; box-sizing:border-box; margin:0; width:100%; height:100%;
   max-width:none; max-height:none; padding:0; overflow:hidden; border:0; color:#fff; background:#06080f;
@@ -57,32 +63,51 @@ body:has(.opening[open]) {overflow:hidden}
   <style>
     * {box-sizing:border-box}
     html,body {margin:0;background:#06080f;color:#fff;font-family:"Segoe UI Variable Text","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
-    .opening-poster {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
     .opening-enter {display:flex;align-items:center;color:inherit;text-decoration:none}
-    .opening-chapters .preview-label {padding:8px 0;font-size:clamp(11px,1vw,16px);color:#cad0d4}
-    .preview-label::before {content:'';display:block;height:2px;margin-bottom:12px;background:#ffffff55}
-    .opening-controls a {color:inherit}
+    .opening-chapters b {font:inherit}
+    .opening-enter:focus-visible {outline:2px solid #b1f5d5;outline-offset:4px}
+    .opening button svg,.opening-enter svg {flex:none;width:18px;height:18px}
+    .opening svg[hidden] {display:none}
+    .opening-controls [disabled] {visibility:hidden}
   </style>
-  <script type="module" crossorigin src="./assets/mobile-CehoY1Is.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/Opening-mPM5fJl0.js">
+  <noscript><style>.opening-caption,.opening-bottom {visibility:hidden}</style></noscript>
 </head>
 <body>
-  <div id="mobile-film">
-    <main class="opening" aria-label="GridFlex Studio 片头">
-      <img class="opening-poster" src="./assets/poster-DdWL2eX1.webp" alt="" fetchpriority="high">
-      <div class="opening-mask"></div>
-      <div class="opening-frame">
-        <header class="opening-top">
-          <span class="opening-brand"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="m3 12 15-8 15 8-15 8z" fill="currentColor"/><path d="m4 18 14 7.5L32 18M4 24l14 7.5L32 24" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>GridFlex <b>Studio</b></span>
-          <a class="opening-enter" href="./index.html#operations">进入工作区 <span aria-hidden="true">→</span></a>
-        </header>
-        <section class="opening-caption"><h2>算力</h2><p>查看作业时限与 GPU 板卡功耗。</p></section>
-        <footer class="opening-bottom">
-          <div class="opening-chapters" aria-hidden="true"><span class="preview-label">算力</span><span class="preview-label">电力</span><span class="preview-label">碳排放</span><span class="preview-label">绿证</span></div>
-          <div class="opening-controls"><time>0:00 / 0:22</time><a href="./assets/gridflex-opening-stream-Du2ngl8u.mp4">播放片头</a></div>
-        </footer>
-      </div>
-    </main>
-  </div>
+  <main class="opening" aria-label="GridFlex Studio 片头">
+    <video data-testid="intro-video" aria-hidden="true" autoplay muted playsinline preload="auto" poster="./assets/poster-DdWL2eX1.webp">
+      <source media="(prefers-reduced-motion: no-preference)" src="./assets/gridflex-opening-stream-Du2ngl8u.mp4" type="video/mp4">
+    </video>
+    <div class="opening-mask"></div>
+    <div class="opening-frame">
+      <header class="opening-top">
+        <span class="opening-brand"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="m3 12 15-8 15 8-15 8z" fill="currentColor"/><path d="m4 18 14 7.5L32 18M4 24l14 7.5L32 24" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>GridFlex <b>Studio</b></span>
+        <a data-testid="intro-skip" class="opening-enter" href="./index.html#operations"><span>进入工作区</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      </header>
+      <section class="opening-caption"><h2>算力</h2><p>查看作业时限与 GPU 板卡功耗。</p></section>
+      <footer class="opening-bottom">
+        <div class="opening-chapters" role="group" aria-label="片头章节">
+          <button type="button" aria-current="step"><span><i></i></span><b>算力</b></button>
+          <button type="button"><span><i></i></span><b>电力</b></button>
+          <button type="button"><span><i></i></span><b>碳排放</b></button>
+          <button type="button"><span><i></i></span><b>绿证</b></button>
+        </div>
+        <div class="opening-controls">
+          <time>0:00 / 0:22</time>
+          <div class="opening-quality" role="group" aria-label="片头画质">
+            <button type="button" aria-pressed="true">流畅</button><button type="button" aria-pressed="false">高清</button>
+          </div>
+          <button type="button" data-testid="intro-play" aria-label="暂停片头" disabled>
+            <svg class="pause-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+            <svg class="resume-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><path d="m6 3 15 9-15 9z"/></svg>
+          </button>
+          <button type="button" data-testid="intro-mute" aria-label="开启声音">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="sound-state" d="m17 9 5 6m0-6-5 6"/></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </main>
+  <script>"use strict";(()=>{function S(e,n,i){let o,y=e.currentTime;function u(){window.clearTimeout(o),!(document.hidden||i()||e.ended)&&(o=window.setTimeout(()=>{document.hidden||i()||e.ended||(e.currentTime!==y?h():n())},6e3))}function h(){e.currentTime!==y&&(y=e.currentTime,u())}return e.addEventListener("timeupdate",h),e.addEventListener("play",u),document.addEventListener("visibilitychange",u),u(),()=>{window.clearTimeout(o),e.removeEventListener("timeupdate",h),e.removeEventListener("play",u),document.removeEventListener("visibilitychange",u)}}var t=document.querySelector("video"),q=t.querySelector("source"),A=document.querySelector("#film-hd"),b=document.querySelector(".opening-enter"),w=document.querySelector(".opening-caption h2"),M=document.querySelector(".opening-caption p"),m=Array.from(document.querySelectorAll(".opening-chapters button")),p=Array.from(document.querySelectorAll(".opening-quality button")),x=document.querySelector("time"),d=document.querySelector('[data-testid="intro-play"]'),E=document.querySelector('[data-testid="intro-mute"]'),v=!1;try{v=localStorage.getItem("gf-lang")==="en"}catch{}var r=(e,n)=>v?n:e,T=[r("\u7B97\u529B","Compute"),r("\u7535\u529B","Power"),r("\u78B3\u6392\u653E","Emissions"),r("\u7EFF\u8BC1","Certificates")],k=[r("\u67E5\u770B\u4F5C\u4E1A\u65F6\u9650\u4E0E GPU \u677F\u5361\u529F\u8017\u3002","Review job deadlines and GPU board power."),r("\u5BF9\u7167\u7AD9\u70B9\u8D1F\u8377\u4E0E\u54CD\u5E94\u76EE\u6807\u3002","Compare site demand with the response target."),r("\u6309\u65F6\u6BB5\u6838\u7B97\u7528\u7535\u4EA7\u751F\u7684\u6392\u653E\u3002","Account for emissions in each interval."),r("\u6838\u5BF9\u7EFF\u7535\u5C5E\u6027\u3001\u8BC1\u4E66\u6570\u91CF\u4E0E\u7ED3\u8F6C\u4F59\u989D\u3002","Reconcile energy attributes, certificates and carryover.")];v&&(document.documentElement.lang="en",document.querySelector("main").setAttribute("aria-label","GridFlex Studio opening film"),document.querySelector(".opening-chapters").setAttribute("aria-label","Film chapters"),document.querySelector(".opening-quality").setAttribute("aria-label","Film quality"),b.querySelector("span").textContent="Enter workspace",p[0].textContent="Data saver",p[1].textContent="HD",m.forEach((e,n)=>{e.querySelector("b").textContent=T[n]}));var a=!1,g=!1,s=0,L=-1;function c(){g||(g=!0,location.replace(b.href))}function f(){g||a||document.hidden||t.play().catch(e=>{e.name!=="AbortError"&&!document.hidden&&!a&&c()})}function l(){let e=t.currentTime,n=Math.min(3,Math.floor(e/5.5));n!==L&&(w.textContent=T[n],M.textContent=k[n],m.forEach((i,o)=>{o===n?i.setAttribute("aria-current","step"):i.removeAttribute("aria-current")}),L=n),m.forEach((i,o)=>{i.querySelector("i").style.width=100*Math.max(0,Math.min(1,(e-o*5.5)/5.5))+"%",i.disabled=t.readyState<1}),x.textContent="0:"+String(Math.floor(e)).padStart(2,"0")+" / 0:22",d.disabled=t.paused&&!a,d.setAttribute("aria-label",a?r("\u7EE7\u7EED\u64AD\u653E","Resume film"):r("\u6682\u505C\u7247\u5934","Pause film")),d.querySelector(".pause-icon").toggleAttribute("hidden",a),d.querySelector(".resume-icon").toggleAttribute("hidden",!a),E.setAttribute("aria-label",t.muted?r("\u5F00\u542F\u58F0\u97F3","Unmute"):r("\u9759\u97F3","Mute")),E.querySelector(".sound-state").setAttribute("d",t.muted?"m17 9 5 6m0-6-5 6":"M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14")}m.forEach((e,n)=>e.addEventListener("click",()=>{t.readyState>=1&&(t.currentTime=n*5.5)}));p.forEach((e,n)=>e.addEventListener("click",()=>{e.getAttribute("aria-pressed")!=="true"&&(p.forEach(i=>i.setAttribute("aria-pressed",String(i===e))),s=t.currentTime||s,t.autoplay=!a,t.src=n===0?q.src:A.href,l(),f())}));d.addEventListener("click",()=>{a=!a,a?(t.autoplay=!1,t.pause()):(t.autoplay=!0,f()),l()});E.addEventListener("click",()=>{t.muted=!t.muted,l()});b.addEventListener("click",e=>{!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&(e.preventDefault(),c())});t.addEventListener("loadedmetadata",()=>{s>0&&(t.currentTime=s,s=0),l()});for(let e of["timeupdate","play","playing","pause","volumechange","seeked"])t.addEventListener(e,l);t.addEventListener("ended",c);t.addEventListener("error",c);q.addEventListener("error",c);document.addEventListener("visibilitychange",()=>{t.paused&&!t.ended&&f()});location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches?location.replace("./index.html"+location.search+(location.hash||"#operations")):t.ended||t.error?c():(l(),S(t,c,()=>a),f());})();
+</script>
 </body>
 </html>

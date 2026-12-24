@@ -1,0 +1,20 @@
+.caliper{margin:8px 0 0;border-top:1px solid #355267;padding-top:8px;font-size:12px;color:#d2e1ea}
+.calBar,.calTools{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.calTools{display:contents}
+.plot .caliper button{padding:4px 8px;font-size:12px;line-height:18px;white-space:normal;overflow-wrap:anywhere}
+.plot .caliper [data-cal=first],.plot .caliper [data-cal=csv]{margin-inline-start:auto}
+.plot .caliper [data-cal=a],.plot .caliper [data-cal=b],.caliper .calDelta{font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%}
+.plot .caliper [data-cal=a]{color:#ffcf82}
+.plot .caliper [data-cal=b]{color:#d7f4ff}
+.plot .caliper [aria-current=true]{border-color:currentColor}
+.caliper .calHint,.caliper .calData small{color:#b2ccd9}
+.caliper .calDelta{color:#fafcfd;font-size:13px;margin:0 auto 0 2px}
+.calData{margin-top:8px}
+.calData small{flex:1 1 160px;line-height:1.5}
+.calNumbers{margin-bottom:8px;font:12px/1.45 var(--mono)}
+.calNumbers [role=row]{display:grid;grid-template-columns:1.1fr repeat(3,1fr);border-bottom:1px solid #315064;padding-block:4px;gap:4px}
+.calNumbers span{text-align:right;min-width:0;overflow-wrap:anywhere}
+.calNumbers span:first-child{text-align:left;color:#b2ccd9}
+.calNumbers [role=columnheader]:nth-child(2){color:var(--mint)}
+.calNumbers [role=columnheader]:nth-child(3){color:var(--amber)}
+.calNumbers [role=columnheader]:nth-child(4){color:var(--blue)}

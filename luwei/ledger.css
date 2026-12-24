@@ -1,0 +1,95 @@
+/* A fixed research ledger within Studio. Scope selectors to leave live case views alone. */
+#ledgerPage{
+ --lgHot:#b12746;--lgYes:#007258;--lgMark:#006995;--lgNeutral:#60748a;
+ --lgPaper:var(--panel,#fff);--lgSoft:var(--raised,#edf3f7);
+ min-width:0;container-type:inline-size;color:var(--txt);
+ & .lgBar,& .lgTabs,& .lgFilters,& .lgTitle,& .lgKeys{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+ & .lgBar{padding-bottom:12px;border-bottom:1px solid var(--line)}
+ & .lgBar b{font-size:14px;color:var(--ink);margin-right:9px}
+ & .lgBar b span{color:var(--lgMark)}
+ & .lgTabs{gap:3px;background:var(--lgSoft);padding:3px;border-radius:8px}
+ & .lgTabs button{font-size:13px;padding:5px 14px;border-color:transparent;color:var(--sub)}
+ & .lgTabs button[aria-pressed=true]{color:var(--lgMark);background:var(--lgPaper);border-color:var(--line);font-weight:650}
+ & #lgExport{margin-left:auto;font-size:13px;color:var(--lgMark)}
+ & .lgFilters{gap:12px;margin-bottom:12px}
+ & .lgFilters label{display:flex;align-items:center;gap:10px;color:var(--sub);font-size:13px;white-space:nowrap}
+ & .lgFilters select{color:var(--ink);width:auto;padding:6px 9px;font-size:13px}
+ & .lgFilters small{margin-left:auto}
+ & #lgBody{padding-top:13px;min-width:0}
+ & .lgPair{display:grid;grid-template-columns:minmax(340px,.91fr) minmax(0,1.33fr);gap:12px}
+ & .lgTitle{justify-content:space-between;gap:4px 12px}
+ & .lgTitle h3{color:var(--ink)}
+ & .lgTitle small{font-size:12px}
+ & .lgWin{color:var(--lgYes)}
+ & .lgLoss{color:var(--lgHot)}
+ & .lgTie{color:var(--lgNeutral)}
+ & .lgNumber{font:600 32px/1.34 var(--mono);margin:9px 0}
+ & .lgNumber small{font-weight:400;font-size:14px}
+ & .lgKeys{margin-block:15px;font-size:13px;gap:18px}
+ & .lgSub{font-size:13px;line-height:1.65;margin-top:11px;color:var(--sub)}
+ & .lgSummary .table{margin-bottom:6px}
+ & .lgSummary>small{font-size:12px}
+ & table th,& table td{text-align:right;padding:7px 9px}
+ & table th:first-child,& table td:first-child{text-align:left}
+ & td:not(:first-child){font-family:var(--mono)}
+ & .lgSummary td:nth-child(2),& #lgRows .lgTable tbody tr:first-child td{color:var(--lgMark);font-weight:650}
+ & .lgTable{margin-top:12px}
+ & .lgTable .table{margin-top:13px}
+ & .lgMeta{padding:12px 16px;color:var(--sub);font-size:13px}
+ & .lgMeta>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 14px;padding:6px 0;border-top:1px solid var(--line)}
+ & .lgMeta p{margin:10px 0}
+ & .lgMeta code{font-size:12px}
+ & #lgMatrix{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px}
+ & #lgMatrix button{
+   border-radius:3px;border:none;min-width:0;line-height:1;height:18px;
+   padding:0;background:color-mix(in srgb,currentColor 17%,var(--lgPaper));font:600 12px/1 var(--mono)}
+ & #lgMatrix .lgTie{background:var(--lgSoft)}
+ & #lgMatrix button:hover,& #lgMatrix [aria-current]{outline:1px solid var(--ink);outline-offset:1px}
+ & #lgMatrix button:focus-visible{outline:2px solid var(--lgMark)}
+ & #lgEvent{margin-top:12px;border-left:2px solid var(--lgMark);padding:8px 12px;background:var(--lgSoft)}
+ & #lgEvent small{display:block;margin-top:3px}
+ & #lgChart svg{display:block;cursor:crosshair;width:100%;height:auto;stroke:var(--line);stroke-width:1}
+ & #lgChart text{font:12px var(--mono);fill:var(--sub);stroke:none}
+ & #lgChart polyline{stroke:currentColor;stroke-width:1.75;vector-effect:non-scaling-stroke}
+ & .lgTrace0{color:var(--ink)}
+ & .lgTrace1{color:var(--lgHot)}
+ & .lgTrace2{color:var(--lgMark);stroke-dasharray:6 3}
+ & .lgTrace3{color:var(--lgYes);stroke-dasharray:2 3}
+ & #lgCursor{stroke:var(--ink);stroke-width:1}
+ & #lgTime{display:block;margin:0 3% 0 5.75%;width:91.25%;accent-color:var(--lgMark)}
+ & #lgReadout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:8px;margin-top:13px}
+ & #lgReadout b{font:600 17px var(--mono);display:block;color:var(--ink)}
+ & #lgStress h4{margin:16px 0 8px}
+ & .lgLag{display:grid;gap:12px;grid-template-columns:74px auto 78px;align-items:center}
+ & .lgLag b{text-align:right;font:13px var(--mono)}
+ & .lgLag meter{width:100%;height:19px}
+ & .lgLag meter::-webkit-meter-bar{background:var(--lgSoft);border:none}
+ & .lgLag meter::-webkit-meter-optimum-value{background:var(--lgHot)}
+}
+html[data-theme=night] #ledgerPage{
+ --lgHot:#ff8797;--lgYes:#41df9d;--lgMark:var(--cyan);--lgNeutral:#7c97b1
+}
+@container (max-width:830px){
+ #ledgerPage .lgPair{grid-template-columns:minmax(0,1fr)}
+ #ledgerPage .lgFilters small{margin-left:0}
+ #ledgerPage .lgMeta>div{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:555px){
+ #ledgerPage .lgBar{gap:9px}
+ #ledgerPage .lgTabs{order:3;flex:1 0 100%}
+ #ledgerPage .lgTabs button{flex:1;padding:7px 0}
+ #ledgerPage .lgFilters{gap:8px}
+ #ledgerPage .lgFilters label{width:100%}
+ #ledgerPage .lgFilters select{flex:1;max-width:100%}
+ #ledgerPage .surface{padding:14px 12px}
+ #ledgerPage #lgMatrix{gap:3px}
+ #ledgerPage .lgSummary td,#ledgerPage .lgSummary th{font-size:12px;padding:7px 4px}
+ #ledgerPage .lgKeys{gap:10px}
+ #ledgerPage #lgReadout{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ledgerPage #lgReadout b{font-size:14px}
+ #ledgerPage #lgChart text{font-size:17px}
+ #ledgerPage .lgLag{gap:6px}
+}
+@container (max-width:440px){
+ #ledgerPage #lgMatrix{grid-template-columns:repeat(12,minmax(0,1fr))}
+}

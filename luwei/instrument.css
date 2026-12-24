@@ -1,0 +1,288 @@
+/* LuWei Studio. Shell uses the 48 / 52 / 256 px iX application grid.
+   Instrument controls and recorded samples share the same signal colours. */
+html[data-theme] {
+ --ix-text:#1b2734; --ix-dim:#526376; --ix-fill:#fff; --ix-bg:#f2f5f7;
+ --ix-active:#d9f0ed; --ix-accent:#006d65; --ix-hi:#00685d; --ix-muted:#e6ebef; --ix-hair:#d6dee5;
+ --head:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI",sans-serif;
+ --reading:"Segoe UI Variable Display","Segoe UI","Microsoft YaHei UI",sans-serif;
+ --ix-bar:#fff; --ix-calm:#f6f8fa; --ix-warm:#945000; --ix-alert:#bb2038;
+ --bar-line:#d9e0e5; --mono:Consolas,"Microsoft YaHei UI",monospace;
+ --line:var(--ix-hair); --ink:var(--ix-text); --sub:var(--ix-dim); --back:var(--ix-bg);
+ --accent:var(--ix-accent); --active:var(--ix-active); --green:var(--ix-hi);
+}
+html[data-theme=night] {
+ --ix-text:#e7edf4; --ix-dim:#a5b4c4; --ix-fill:#19222d; --ix-bg:#101720;
+ --ix-active:#193b40; --ix-accent:#54d9c0; --ix-hi:#63e0c5; --ix-muted:#263442; --ix-hair:#303f4e;
+ --ix-bar:#18212b; --ix-calm:#141e28; --ix-warm:#ffc074; --ix-alert:#ff9b96;
+ --bar-line:#354453; --cyan:var(--ix-accent); --raised:#1b2936; --sea:#121b24;
+ --ok:#60d6b6; --pending:#f2b664; --danger:#ff8a89;
+}
+html[data-theme] body { font-variant-numeric:tabular-nums; text-rendering:optimizeLegibility }
+html[data-theme] body:not(.inFocus) header.top { background:var(--ix-bar); border-color:var(--bar-line) }
+html[data-theme] body:not(.inFocus) header.top #studioIntro { gap:6px; width:auto; min-width:0; padding:0; font:700 17px/23px var(--head); letter-spacing:.3px }
+html[data-theme] body header.top #studioIntro svg { color:var(--ix-hi);background:none;width:26px;height:26px }
+html[data-theme] body:not(.inFocus) header.top #studioIntro .studioName { display:inline; font:600 16px/23px var(--reading);letter-spacing:.1px }
+html[data-theme] body header.top h1:before { content:none }
+html[data-theme] body:not(.inFocus) header.top h1 { font-size:14px;line-height:20px;margin-left:19px;padding-left:18px;border-left:1px solid var(--bar-line);color:var(--ix-dim) }
+html body .top .offline { margin-left:20px; font-size:12px }
+html body .top .offline i { width:6px;height:6px;box-shadow:none }
+html body:not(.inFocus) header.top nav button:not(#download) { color:var(--ix-text); background:transparent; box-shadow:none }
+html body:not(.inFocus) header.top nav button:not(#download):enabled:hover { background:var(--ix-muted) }
+html body:not(.inFocus) .top .importGroup { border-right:1px solid var(--bar-line); padding-right:7px; margin-right:4px; border-radius:0 }
+html body:not(.inFocus) .top nav :is(button,.primary) { border-radius:4px; gap:7px }
+html body:not(.inFocus) .top nav button#download { border:1px solid var(--ix-hair);background:var(--ix-muted);color:var(--ix-text) }
+html body:not(.inFocus) .top nav button#download:hover { background:var(--ix-active);color:var(--ix-hi) }
+html body:not(.inFocus) .top #guide {color:var(--ix-dim); background:transparent;border-radius:4px }
+html body:not(.inFocus) .top #guide:hover { color:var(--ix-hi);background:var(--ix-active) }
+html body #ixRail { background:var(--ix-bar); box-shadow:inset -1px 0 var(--ix-hair) }
+html #ixRail button { color:var(--ix-dim) }
+html #ixRail button[aria-current=page] { color:var(--ix-hi);font-weight:600 }
+html #ixRail button[aria-current=page]:before { width:3px }
+html #ixRail svg.ix { width:21px;height:21px }
+html #ixRail #sections button { padding-inline:15px }
+html body #studio {--mono:Consolas,"Microsoft YaHei UI",monospace; font-family:var(--head);font-variant-numeric:tabular-nums}
+html #studio :is(button,select,input):focus-visible {outline-color:var(--ix-hi)}
+html body:not(.inFocus) #studio :is(.sequence,.inspector){background:var(--ix-calm)}
+#studio .fileCaption {display:flex;align-items:center;justify-content:space-between;font:12px/18px var(--head);color:var(--ix-dim);margin:0 5px 6px}
+#studio .fileCaption span+span {font-family:var(--mono)}
+html #studio .switchFile select {background:transparent;color:var(--ix-text);letter-spacing:0}
+html #studio .switchFile select option {background:var(--ix-fill)}
+html #studio .seqHead {margin:14px 4px 5px;padding:12px 0 6px;border:0;border-top:1px solid var(--ix-hair);font-size:13px}
+#studio .windowIndex {display:flex;align-items:center;gap:10px;font-size:12px;line-height:24px;margin:5px 6px;color:var(--ix-dim)}
+#studio .windowIndex:after {content:"";height:1px;flex:1;background:var(--ix-hair)}
+html #studio .story {scrollbar-color:var(--ix-hair) transparent}
+html #studio .story button {font-size:13px;font-weight:400;border-radius:4px;height:clamp(32px,4.15vh,48px);padding-inline:27px 9px;gap:6px}
+html #studio .story button span {display:flex;align-items:center;gap:7px;overflow:hidden}
+html #studio .story button small {font:12px/1.2 var(--mono);color:var(--ix-dim)}
+html #studio .story button code {font:500 14px/1 var(--head);font-variant-numeric:tabular-nums;letter-spacing:.2px}
+html #studio .story button:before {left:12px}
+html #studio .story button:after {width:6px;height:6px;left:10px;border-color:var(--ix-calm);background:var(--ix-dim)}
+html #studio .story button[data-action=trip]:after {background:var(--ix-warm)}
+html #studio .story button[data-origin=contact]:after {border-radius:1px}
+html #studio .story button[aria-current=true] {font-weight:600;box-shadow:none}
+html #studio .story button[aria-current=true]:after {background:var(--ix-accent);border-color:var(--ix-active);box-shadow:0 0 0 1px var(--ix-hi)}
+html #studio .story button[aria-current=true] small {color:inherit}
+html #studio .guideLink,html #studio #exitStudio {border-color:var(--ix-hair);color:var(--ix-text);background:transparent;justify-content:flex-start;gap:11px;font-size:13px;font-weight:500;border-radius:4px;padding-inline:10px}
+html #studio .guideLink {flex-direction:row}
+html #studio #exitStudio {flex-direction:row-reverse;justify-content:flex-end}
+html #studio .guideLink svg,html #studio #exitStudio svg {color:var(--ix-dim);width:17px;height:17px}
+html #studio .guideLink:hover,html #studio #exitStudio:hover {color:var(--ix-hi);border-color:var(--ix-hi)}
+@media(min-width:857px) {
+ body:not(.inFocus) #studio .reviewBody {grid-template-columns:clamp(220px,18vw,306px) minmax(0,1fr) clamp(250px,20.3vw,338px)}
+ html body:not(.inFocus) #studio :is(.sequence,.inspector){padding:18px clamp(14px,1.3vw,24px) 15px}
+ html body:not(.inFocus) #studio .reviewBody {min-height:422px}
+}
+html body #studio .bayScene {background:radial-gradient(ellipse at 48% 38%,#3b4a59 1%,#202d3a 54%,#121c27 98%);color:#ecf4f9}
+html #studio .bayScene:before {background:none}
+html #studio .bayScene:after {background:radial-gradient(ellipse,#a3c5ea12,transparent 72%)}
+html #studio .bayScene nav,html #studio .splitter,html #studio .navCube {border:1px solid #bccddd30; border-radius:5px;padding:3px;background:#111b25e6;box-shadow:0 2px 5px #0001}
+html #studio .bayScene :is(nav,.splitter) button {font-size:13px;padding:5px 12px;border-radius:3px;color:#c9d6e2}
+html #studio .bayScene button:hover {background:#3a4a5b;color:#fff}
+html #studio .bayScene button[aria-pressed=true] {background:#405364;box-shadow:inset 0 0 0 1px #d9f1ff14;color:#fff;font-weight:600}
+html #studio .bayScene .pin {height:28px;font-size:12px;background:#142330c9;border-color:#a6bbc645;border-radius:3px;color:#e9f2fb;font-weight:500}
+html #studio .pin:after {background:#a9c5d69e}
+html #studio .pin:before {background:#9df8de;border:1px solid #0e594e;outline:3px solid #65ffc733}
+html #studio .drawing span {color:#b1c4d3}
+html #studio .drawing strong {font-weight:600;font-size:15px}
+html #studio .drawing {font-family:var(--head)}
+html #studio .navCube button {color:#d9e8f2}
+html body:not(.inFocus) #studio .reviewHead {height:52px}
+html body:not(.inFocus) #studio .reviewHead h2 {font-size:15px;line-height:22px;font-weight:600}
+html body:not(.inFocus) #studio #stageFull {background:transparent;color:#d5e0eb;font-size:13px}
+html body:not(.inFocus) #studio #stageFull:hover {background:#16202d}
+html #studio .capTime.fixed {background:#65dfc3}
+html #studio .capTime.moving {background:#18232e;color:#ffca8e;border:1px solid #5d544c}
+html #studio .bayScene:has(.capTime:not([hidden])):before { background:linear-gradient(90deg,transparent calc(50% - .5px),#9da1a680 50%,transparent calc(50% + .5px)) }
+/* Measured samples and evidence intervals. */
+html #studio .inspector{font-size:13px;line-height:1.5}
+html #studio .inspector>*{flex-shrink:0}
+html #studio .measureHead{font-size:13px;font-weight:500}
+html #studio .studioTime,html #studio .intervalDelta{font-family:var(--reading);font-variant-numeric:tabular-nums;font-weight:550;line-height:1.18;letter-spacing:-.5px}
+html #studio .studioTime{font-size:clamp(26px,2.05vw,34px);margin:4px 0 7px}
+html #studio .intervalDelta{font-size:clamp(31px,2.55vw,43px);margin:6px 0 12px}
+html #studio .contact{font-size:13px;font-weight:500;color:var(--ix-dim)}
+html #studio .contact[data-position=closed]:before{background:#f4b778}
+html #studio .contact[data-position=open]:before{background:var(--ix-hi)}
+html #studio .contact[data-position=unknown]:before{background:var(--ix-dim)}
+html #studio .inspector :is(.studioMeasure,.intervalHead,.recordList){border-color:var(--ix-hair)}
+html #studio .studioMeasure{font-size:13px;font-weight:500;color:var(--ix-dim)}
+html #studio .amps{grid-template-columns:34px minmax(18px,1fr) 70px;min-height:29px;font-size:13px}
+html #studio .amps output{font:14px/1.5 var(--mono);letter-spacing:.1px}
+html #studio .amps meter{height:11px}
+html #studio .amps meter::-webkit-meter-bar{border-radius:2px;background:var(--ix-hair)}
+html #studio .amps meter::-webkit-meter-optimum-value{border-radius:2px}
+html #studio .intervalHead b{color:var(--ix-text);font-size:14px;font-weight:600}
+html #studio .intervalHead select{padding:4px;border-radius:3px;border:1px solid var(--ix-hair);font-size:12px}
+html #studio .intervalHead{margin-bottom:0}
+html #studio .ends button{padding:6px 0;gap:8px;justify-content:flex-start}
+html #studio .ends button:before{content:"";height:8px;width:8px;border-radius:100%;background:var(--ix-hi)}
+html #studio .ends button+button:before{border-radius:1px;background:var(--ix-warm)}
+html #studio .ends code{margin-left:auto;border-bottom:1px dotted var(--ix-dim);font-size:14px}
+html #studio .comparePoles{font-weight:600;background:var(--ix-active);border:1px solid var(--ix-hair);color:var(--ix-hi);height:35px;border-radius:4px;align-items:center;font-size:13px;margin-top:12px}
+html[data-theme=day] #studio .comparePoles{color:var(--ix-hi)}
+html #studio .comparePoles[aria-pressed=true],html #studio .comparePoles:hover:enabled{border-color:var(--ix-hi);color:var(--ix-bg);background:var(--ix-hi)}
+html #studio .recordList{font-weight:500;margin:10px 0 1px}
+html #studio .inspector p {line-height:1.65;font-size:12px;margin-top:9px;min-height:0;overflow-wrap:anywhere}
+html #studio .inspector .scopeNote{padding-top:3px;color:var(--ix-dim)}
+html #studio .scope{--sea:#101720;background:var(--sea);border-top:1px solid var(--ix-hair);padding:11px 22px 10px}
+html #studio .scopeTop{margin-bottom:5px}
+html #studio .scope button,html #studio .scope .pinTime{font-family:var(--head);border:1px solid #344351;background:#1d2935;font-size:13px}
+html #studio .scope #playTrace{background:#1b3f42;color:#7fe7d0;border:1px solid #2d595d;font-size:13px;min-width:110px;height:32px;border-radius:4px}
+html #studio .scope #playTrace:is(:hover,[aria-pressed=true]){background:#65dfc3;color:#0d2028}
+html #studio .scopeTop>span{color:#d0dae5;font-size:13px}
+html #studio .legendABC{display:flex;gap:15px;font-weight:600}
+html #studio .legendABC i{color:#67e6d2;font-style:normal;display:flex;align-items:center;gap:5px}
+html #studio .legendABC i:nth-child(2){color:#ffa354}
+html #studio .legendABC i:nth-child(3){color:#92aeff}
+html #studio .legendABC i:before{content:"";height:2px;width:14px;background:currentColor}
+html #studio .rTicks,html #studio .scale{color:#a2b2c1;font-size:12px}
+html #studio .history{height:clamp(82px,12.5vh,185px);background:linear-gradient(to right,#c6dcff12 1px,transparent 1px) left / 10% 100%,linear-gradient(#e4eaf20a 1px,transparent 1px) top / 100% 37.3%}
+html #studio .history .atB{stroke:#e2f0f6;stroke-width:1.2px}
+html #studio .history .atA{stroke:#82eed3}
+html #studio .history .eventSpan{fill:#62ceb512;stroke:#65b9ae66;vector-effect:non-scaling-stroke;stroke-width:1;stroke-dasharray:4 3}
+html #studio .scope :is(.pinTime,.duration){font-size:13px}
+html #studio .duration {font-variant-numeric:tabular-nums}
+html #studio footer{margin-top:2px}
+html #studio footer button{display:grid;place-items:center;padding:0;line-height:1}
+html #studio .scope input[type=range],html #studio .splitter input[type=range]{height:3px;background:#465565}
+html #studio input[type=range]::-webkit-slider-thumb{background:#77dfca;border-color:#77dfca}
+#studio .timeBand {position:relative;height:25px;--mid:calc((var(--end) + var(--start)) / 2)}
+#studio .timeBand i{position:absolute;left:var(--start);width:calc(var(--end) - var(--start));height:12px;bottom:1px;border:solid #7c9f9f;border-width:1px 1px 0;pointer-events:none}
+html #studio .timeBand button,#studio .timeBand span{position:absolute;top:0;white-space:nowrap;line-height:21px;max-width:fit-content;font:12px/21px var(--head);font-variant-numeric:tabular-nums}
+html #studio .timeBand button{color:#79dec8;left:var(--start);transform:translateX(-100%);padding:0 7px;border:none;background:none}
+html #studio .timeBand button:last-child{left:var(--end);transform:none;color:#ffc784}
+html #studio .timeBand button:hover{color:white;text-decoration:underline}
+#studio .timeBand span{left:var(--mid);transform:translateX(-50%);background:var(--sea);color:#c4d3dc;padding:0 7px}
+#studio .timeBand.compact span{display:none}
+#studio .timeBand.tightStart button:first-of-type,#studio .timeBand.tightEnd button:last-child {display:none}
+#studio .axis:has(.timeBand:not([hidden]))+.rTicks {position:relative}
+html #studio .scale:has(+.axis .timeBand:not([hidden])){padding-top:25px}
+@media(min-width:857px){
+ html body:not(.inFocus) #studio .bayScene nav{top:52px}
+ html body:not(.inFocus) #studio .bayScene canvas{top:62px;height:calc(100% - 84px)}
+}
+@media(max-width:1130px){
+ html[data-theme] body:not(.inFocus) header.top #studioIntro .studioName {display:none}
+ html body:not(.inFocus) #studio .reviewBody{grid-template-columns:202px minmax(0,1fr) 223px}
+ html #studio .story button small{display:none}
+ html #studio .bayScene :is(nav,.splitter) button{font-size:12px;padding-inline:7px}
+}
+@media(max-height:840px) and (min-width:857px) {
+ html body:not(.inFocus) #studio :is(.sequence,.inspector){padding:11px 14px}
+ html #studio .intervalDelta{font-size:26px;margin:3px 0 4px}
+ html #studio .studioTime{font-size:25px;margin:3px 0}
+ html #studio :is(.intervalHead,.recordList,.studioMeasure){margin:8px 0 3px;padding-top:9px}
+ html #studio .inspector p{line-height:1.48;margin-top:6px}
+ html #studio .comparePoles{margin-top:5px;height:30px}
+ html #studio .ends button{padding:4px 0}
+ html #studio .amps{min-height:23px}
+ html #studio .windowIndex{margin-block:3px;line-height:18px}
+ html #studio .seqHead{margin:6px 5px 2px;padding:7px 0 2px}
+ html #studio .story button{height:32px}
+ html #studio .fileCaption{margin-bottom:1px}
+ html #studio .scope{padding-block:6px}
+ html #studio .guideLink,html #studio #exitStudio{height:30px;margin-top:6px}
+}
+@media(max-width:856px){
+ html body:not(.inFocus) #studio .reviewBody {display:contents}
+ #studio :is(.windowIndex,.fileCaption){display:none}
+ html #studio .sequence .story button{height:46px;padding:4px 12px;gap:1px}
+ html #studio .bayScene :is(nav,.splitter) button{font-size:12px;padding-inline:7px}
+ html #studio .scope{padding:9px 12px}
+ html #studio .scopeTop{gap:6px}
+ html #studio .legendABC{display:none}
+ html #studio .timeBand span{display:none}
+ html #studio .scope #playTrace{min-width:0}
+ html #studio .scope .duration{font-size:12px}
+ html body:not(.inFocus) .top .importGroup{border:0;padding-right:0;margin-right:0}
+}
+@media(max-width:600px){
+ html[data-theme] body:not(.inFocus) header.top #studioIntro{font-size:14px;gap:0}
+ html #studio .scope .plotLabel{font-size:12px}
+ html #studio .bayScene :is(nav,.splitter) button{padding-inline:5px}
+ html #studio .timeBand button{font-size:11px;padding-inline:3px}
+ #studio .timeBand button:first-of-type{transform:translateX(-88%)}
+}
+@media(max-width:500px){
+ html #studio .scope .plotLabel{display:none}
+ html #studio .timeBand{display:none}
+ html #studio .scale:has(+.axis .timeBand:not([hidden])){padding-top:0}
+ html #studio .scopeTop .duration{font-size:11px}
+ html #studio .scope #playTrace,html #studio .scope .pinTime{font-size:12px;padding:4px 6px}
+}
+@media(min-width:857px){
+ .inFocus #studio :is(.fileCaption,.timeBand,.legendABC){display:none}
+ html .inFocus #studio .scale:has(+.axis .timeBand:not([hidden])){padding-top:0}
+}
+/* The inspection desk keeps its two independent clocks and the original case order. */
+html:root[data-theme=night] {--accent:var(--ix-accent);--panel:var(--ix-fill);--paper:var(--ix-fill);--raised:var(--ix-muted);--line:var(--ix-hair);--back:var(--ix-bg);--ink:var(--ix-text);--txt:#ccd8e1;--sub:var(--ix-dim);--green:var(--ix-hi);--cyan:var(--ix-accent);--active:var(--ix-active);--well:#243642;--hover:var(--ix-muted);--railbg:var(--ix-calm);--sea:#101720;--ok:#69d3b8;--pending:#f0bb70;--danger:#ff9d96 }
+html:root[data-theme=day]{--green:var(--ix-accent);--accent:var(--ix-accent);--hover:#e5eef0;--well:#e8f4f2;--railbg:#f8fafb;--sea:#111b26}
+html[data-theme] .top #studioIntro .studioName{margin-left:0}
+html #desk #tabs button[aria-pressed=true]{color:var(--ix-hi);border-color:var(--ix-hi)}
+html #catalog #cases button[aria-current=true]{background:var(--ix-active)}
+html #catalog #cases button:hover:not([aria-current=true]){background:var(--ix-muted)}
+html #catalog .sources,html #catalog .search input{border-radius:4px}
+html #catalog #cases .row b{letter-spacing:0}
+html #desk .plot,html #desk .ctGrid .plot {background:#111b25;border-color:#324353;border-radius:4px}
+html #desk .plot .ruler>input[type=range]::-webkit-slider-thumb{background:#6fdcca}
+html #desk .plot .ruler>input[type=range]{background:#3a495a}
+html #inventory .ixTitle button,html #inventory .ixFind button {border-radius:3px}
+html #inventory .ixList {max-height:calc(100dvh - 201px);background:var(--ix-fill)}
+html #inventory th {position:sticky;top:0;z-index:1;background:var(--ix-muted)}
+html #inventory tr[data-preview] td{background:var(--ix-active)}
+html #inventory tr[data-preview] td:first-child{box-shadow:inset 3px 0 var(--ix-hi)}
+html #inventory tr[data-state=consistent] td:last-child{color:var(--ix-hi)}
+html #inventory tr[data-state=pending] td:last-child{color:var(--ix-warm)}
+html #inventory tr[data-state=conflict] td:last-child{color:var(--ix-alert)}
+html #inventory .ixFind{gap:10px;width:min(360px,calc(100% - 753px))}
+html #inventory .ixFilters button{font-weight:500;text-align:center}
+#batchPreview {border-top:1px solid var(--ix-hair);padding-top:21px;margin-top:9px;overflow-wrap:anywhere}
+#batchPreview .previewBay,#batchPreview small {color:var(--ix-dim);font:13px/1.55 var(--head)}
+#batchPreview h3 {font:600 21px/1.45 var(--head);margin:3px 0 16px}
+#batchPreview canvas {width:100%;display:block;background:#101720;border-radius:4px;border:1px solid #35414b;margin:0 0 7px}
+#batchPreview .previewReason {font:14px/1.7 var(--head);margin:12px 0 16px}
+html #inventory #batchPreview button {background:var(--ix-active);color:var(--ix-hi);border-color:var(--ix-hi);padding-inline:18px}
+html #inventory #batchPreview button:hover {color:var(--ix-bg);background:var(--ix-hi)}
+html #inventory .ixFind .ixDesc{font-size:13px;color:var(--ix-dim)}
+html body:not(.inFocus) #studio .intervalHead select {max-width:48%}
+@media(min-width:857px) {
+ html body:not(.inFocus) #studio .story {container-type:size;min-height:100px}
+ html body:not(.inFocus) #studio .story button {height:clamp(28px,calc((100cqh - 60px) / 9),48px)}
+ html body:not(.inFocus) #studio .story .windowIndex{margin:0 6px;height:28px}
+ html body:not(.inFocus) #studio .story [data-action=trip]:after {background:var(--ix-hi)}
+ html body:not(.inFocus) #studio .story [data-origin=contact]:after {background:var(--ix-warm)}
+ html body:not(.inFocus) #studio .story [aria-current=true]:after {background:var(--ix-hi)}
+}
+@media(min-width:857px) and (max-height:810px) {
+ html body:not(.inFocus) #studio .story .windowIndex {height:22px}
+ html body:not(.inFocus) #studio .story button {height:clamp(27px,calc((100cqh - 47px) / 9),38px)}
+ html body:not(.inFocus) #studio .intervalDelta{font-size:26px;margin:3px 0}
+ html body:not(.inFocus) #studio .scopeNote{padding-top:0;margin-top:4px}
+ html body:not(.inFocus) #studio .basis{font-size:12px;line-height:1.45}
+ html body:not(.inFocus) #studio .scope .history{height:clamp(76px,11.8vh,110px)}
+}
+@media(max-width:1140px){
+ #inventory .ixGrid {gap:10px}
+ html #inventory .ixFind{order:-1;width:100%;display:flex;align-items:center;flex-wrap:wrap}
+ html #inventory .ixFind input {width:min(250px,100%);min-width:0}
+ html #inventory .ixFilters {gap:4px}
+ html #inventory #batchPreview {display:none}
+ html #inventory .ixList {width:100%;max-height:none}
+}
+@media(max-width:1130px) and (min-width:857px){
+ html body:not(.inFocus) #studio .reviewBody {grid-template-columns:205px minmax(0,1fr) 225px}
+ html body:not(.inFocus) #studio :is(.sequence,.inspector){padding-inline:12px}
+}
+@media(max-width:600px){
+ html body #inventory .ixFind {display:grid;grid-template-columns:1fr auto}
+ html body #inventory .ixFind label {display:none}
+ html body #inventory .ixFind #lookup {grid-column:1/-1;width:100%}
+ html body #inventory .ixFind .ixFilters {gap:0}
+ html body #inventory .ixFind .ixFilters button {padding:3px 8px;font-size:13px}
+ html body #inventory .ixFind .ixDesc {font-size:12px}
+ html body #inventory table {min-width:0}
+ html body #inventory :is(td,th) {padding:0 6px;font-size:12px}
+ html body #inventory td button {font-size:12px}
+ html body #inventory .ixTitle #resumeCase {width:auto}
+ html body #inventory .batchLine {margin-block:14px}
+}

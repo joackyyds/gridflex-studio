@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'">
+<title>录微 · 继电保护复核台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./intro.css">
+<link rel="stylesheet" href="./night.css">
+<script type="module" src="./intro.mjs"></script>
+<link rel="stylesheet" href="./assistant.css">
+<script defer src="./assistant.js"></script>
+<link rel="stylesheet" href="./ledger.css">
+<script defer src="./ledger.js"></script>
+<link rel="stylesheet" href="./map87.css">
+<script defer src="./map87.js"></script>
+<link rel="stylesheet" href="./impact.css">
+<script defer src="./impact.js"></script>
+<link rel="stylesheet" href="./caliper.css">
+<script defer src="./caliper.js"></script>
+<link rel="stylesheet" href="./desk.css">
+<script defer src="./desk.js"></script>
+<link rel="stylesheet" href="./replay.css">
+<script defer src="./interval.js"></script>
+<link rel="stylesheet" href="./station.css">
+<script defer src="./workbench.js"></script>
+<script defer src="./station.js"></script>
+<link rel="stylesheet" href="./instrument.css">
+<link rel="stylesheet" href="./consult.css">
+<link rel="stylesheet" href="./showroom.css">
+<script defer src="./consult.js"></script>
+<link rel="stylesheet" href="./opening.css">
+<script defer src="./opening.js"></script>
+<link rel="stylesheet" href="./workspace.css">
+<link rel="stylesheet" href="./scopeview.css">
+<script defer src="./twincursor.js"></script>
+<script defer src="./workspace.js"></script>
+<script defer src="./scopeview.js"></script>
+<link rel="stylesheet" href="./start.css">
+<script defer src="./start.js"></script>
+<link rel="stylesheet" href="./online.css">
+</head>
+<body class="loadingDesk">
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="wave" viewBox="0 0 24 24"><path d="M2 13h4l3-9 4.5 16 3.5-12 2 5h3"/></symbol>
+ <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11H3Zm7-6h5m-2.5-2.5v5"/></symbol>
+ <symbol id="docs" viewBox="0 0 24 24"><path d="M8 3h8l4 4v10H8zM4 7v14h12M11 10h6m-6 3h4"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M3 16v4h18v-4M12 4v12m-5-5 5 5 5-5"/></symbol>
+ <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+ <symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+ <symbol id="caret" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+ <symbol id="mark" viewBox="0 0 24 24"><path d="M4 5h16v15H4zm4-2v4m8-4v4M8 11h8m-8 4h5"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.5 4 6v6c0 4 4 8 8 10 4-2 8-6 8-10V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="ix-home" viewBox="0 0 512 512"><path fill="currentColor" fill-rule="evenodd" d="M192,1.42108547e-14 L384,153.6 L384,384 L213.333333,384 L213.333333,277.333333 L170.666667,277.333333 L170.666667,384 L1.42108547e-14,384 L1.42108547e-14,153.6 L192,1.42108547e-14 Z M192,53.3333333 L42.6666667,170.666667 L42.6666667,341.333333 L128,341.333333 L128,234.666667 L256,234.666667 L256,341.333333 L341.333333,341.333333 L341.333333,170.666667 L192,53.3333333 Z" transform="translate(64 64)"/></symbol>
+<symbol id="ix-waveform" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(42.666667, 42.666667)"><path fill="currentColor" d="M384,170.666667 L426.666667,170.666667 L426.666667,256 L384,256 L384,170.666667 Z M320,106.666667 L362.666667,106.666667 L362.666667,320 L320,320 L320,106.666667 Z M256,128 L298.666667,128 L298.666667,298.666667 L256,298.666667 L256,128 Z M192,64 L234.666667,64 L234.666667,362.666667 L192,362.666667 L192,64 Z M7.10542736e-15,170.666667 L42.6666667,170.666667 L42.6666667,256 L7.10542736e-15,256 L7.10542736e-15,170.666667 Z M64,106.666667 L106.666667,106.666667 L106.666667,320 L64,320 L64,106.666667 Z M128,7.10542736e-15 L170.666667,7.10542736e-15 L170.666667,426.666667 L128,426.666667 L128,7.10542736e-15 Z"/></g></g></symbol>
+
+<symbol id="ix-sun" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(21.333333, 21.333333)"><path fill="currentColor" d="M256,384 L256,469.333333 L213.333333,469.333333 L213.333333,384 L256,384 Z M355.346224,325.176335 L415.686003,385.516113 L385.516113,415.686003 L325.176335,355.346224 L355.346224,325.176335 Z M113.987109,325.176335 L144.156999,355.346224 L83.81722,415.686003 L53.6473307,385.516113 L113.987109,325.176335 Z M234.666667,118.01971 C299.089002,118.01971 351.313623,170.244331 351.313623,234.666667 C351.313623,299.089002 299.089002,351.314049 234.666667,351.314049 C203.711846,351.372867 174.007802,339.102338 152.119399,317.213934 C130.230995,295.325531 117.960466,265.621487 118.019285,234.666667 C118.019285,170.244331 170.244331,118.01971 234.666667,118.01971 Z M234.666667,160.686377 C193.808416,160.686377 160.685951,193.808546 160.685951,234.748031 C160.648688,254.358867 168.422443,273.1772 182.289288,287.044045 C196.156133,300.91089 214.974466,308.684645 234.666667,308.647305 C275.524788,308.647305 308.646957,275.524917 308.646957,234.666667 C308.646957,193.808481 275.524853,160.686377 234.666667,160.686377 Z M469.333333,213.333333 L469.333333,256 L384,256 L384,213.333333 L469.333333,213.333333 Z M85.3333333,213.333333 L85.3333333,256 L3.55271368e-15,256 L3.55271368e-15,213.333333 L85.3333333,213.333333 Z M83.81722,53.6473307 L144.156999,113.987109 L113.987109,144.156999 L53.6473307,83.81722 L83.81722,53.6473307 Z M385.516113,53.6473307 L415.686003,83.81722 L355.346224,144.156999 L325.176335,113.987109 L385.516113,53.6473307 Z M256,9.68506364e-12 L256,85.3333333 L213.333333,85.3333333 L213.333333,9.6772259e-12 L256,9.68506364e-12 Z"/></g></g></symbol>
+<symbol id="ix-moon" viewBox="0 0 512 512"><path fill="currentColor" d="M298.667 85.3333C316.046 85.3333 332.986 87.9003 349.134 92.9109C307.214 132.38 281.016 187.321 278.465 246.324C275.613 312.282 302.526 375.196 349.115 419.094C332.971 424.102 316.039 426.667 298.667 426.667C204.561 426.667 128 350.106 128 256C128 161.894 204.561 85.3333 298.667 85.3333ZM298.667 42.6666C180.847 42.6666 85.3335 138.18 85.3335 256C85.3335 373.82 180.847 469.333 298.667 469.333C348.92 469.333 395.026 451.846 431.483 422.773C363.882 394.066 317.732 325.866 321.091 248.167C324.211 176.014 369.182 115.726 431.49 89.2305C395.033 60.1548 348.923 42.6666 298.667 42.6666Z"/></symbol>
+<symbol id="ix-search" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(42.666667, 42.666667)"><path fill="currentColor" d="M426.630187,396.463573 L305.314987,275.148373 C327.799467,246.239573 341.333333,210.04032 341.333333,170.666667 C341.333333,76.56256 264.770773,-7.10542736e-15 170.666667,-7.10542736e-15 C76.56256,-7.10542736e-15 7.10542736e-15,76.56256 7.10542736e-15,170.666667 C7.10542736e-15,264.770773 76.56256,341.333333 170.666667,341.333333 C210.04032,341.333333 246.239573,327.799467 275.148373,305.3152 L396.463573,426.6304 L426.630187,396.463573 Z M170.666667,298.666667 C100.083413,298.666667 42.6666667,241.24992 42.6666667,170.666667 C42.6666667,100.083413 100.083413,42.6666667 170.666667,42.6666667 C241.24992,42.6666667 298.666667,100.083413 298.666667,170.666667 C298.666667,241.24992 241.24992,298.666667 170.666667,298.666667 Z"/></g></g></symbol>
+<symbol id="ix-report-linechart" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(42.666667, 85.333333)"><path fill="currentColor" d="M341.333333,1.42108547e-14 L426.666667,85.3333333 L426.666667,341.333333 L3.55271368e-14,341.333333 L3.55271368e-14,1.42108547e-14 L341.333333,1.42108547e-14 Z M330.666667,42.6666667 L42.6666667,42.6666667 L42.6666667,298.666667 L384,298.666667 L384,96 L330.666667,42.6666667 Z M106.666667,85.3333333 L106.666333,217.591333 L167.724208,141.269742 L232.938667,173.866667 L280.864376,130.738196 L295.135624,146.595138 L236.398693,199.458376 L173.589333,168.064 L120.324333,234.666333 L341.333333,234.666667 L341.333333,256 L85.3333333,256 L85.3333333,85.3333333 L106.666667,85.3333333 Z"/></g></g></symbol>
+
+<symbol id="ix-table" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(42.666667, 85.333333)"><path fill="currentColor" d="M426.666667,1.42108547e-14 L426.666667,341.333333 L3.55271368e-14,341.333333 L3.55271368e-14,1.42108547e-14 L426.666667,1.42108547e-14 Z M42.6666667,256 L42.6666667,298.666667 L128,298.666 L128,256 L42.6666667,256 Z M256,256 L170.666,256 L170.666,298.666 L256,298.666 L256,256 Z M384,256 L298.666,256 L298.666,298.666 L384,298.666667 L384,256 Z M256,170.666 L170.666,170.666 L170.666,213.333 L256,213.333 L256,170.666 Z M384,170.666667 L298.666,170.666 L298.666,213.333 L384,213.333333 L384,170.666667 Z M256,85.333 L170.666,85.333 L170.666,128 L256,128 L256,85.333 Z M384,85.3333333 L298.666,85.333 L298.666,128 L384,128 L384,85.3333333 Z M128,85.333 L42.6666667,85.3333333 L42.6666667,128 L128,128 L128,85.333 Z M42.6666667,213.333333 L128,213.333 L128,170.666 L42.6666667,170.666667 L42.6666667,213.333333 Z"/></g></g></symbol>
+<symbol id="ix-double-chevron-right" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(123.520000, 134.186667)"><path fill="currentColor" d="M158.293333,0 L279.893333,121.813333 L158.293333,243.626667 L128,213.333333 L219.733333,121.813333 L128,30.2933333 L158.293333,0 Z M30.2933333,0 L151.893333,121.813333 L30.2933333,243.626667 L-1.42108547e-14,213.333333 L91.7333333,121.813333 L-1.42108547e-14,30.2933333 L30.2933333,0 Z"/></g></g></symbol>
+<symbol id="ix-double-chevron-left" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(108.603733, 134.171733)"><path fill="currentColor" d="M127.978667,121.834667 L249.6,243.648 L279.872,213.333333 L188.16,121.834667 L279.872,30.3146667 L249.6,2.84217094e-14 L127.978667,121.834667 Z M1.42108547e-14,121.834667 L121.578667,243.648 L151.872,213.333333 L60.1386667,121.834667 L151.872,30.3146667 L121.578667,2.84217094e-14 L1.42108547e-14,121.834667 Z"/></g></g></symbol>
+<symbol id="ix-full-screen" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(64.000000, 64.000000)"><path fill="currentColor" d="M42.6666667,-4.26325641e-14 L-4.26325641e-14,-4.26325641e-14 L-4.26325641e-14,42.6666667 L-4.26325641e-14,128 L42.6666667,128 L42.6666667,42.6666667 L128,42.6666667 L128,-4.26325641e-14 L42.6666667,-4.26325641e-14 Z M42.6666667,256 L-4.26325641e-14,256 L-4.26325641e-14,341.333333 L-4.26325641e-14,384 L42.6666667,384 L128,384 L128,341.333333 L42.6666667,341.333333 L42.6666667,256 Z M256,-4.26325641e-14 L256,42.6666667 L341.333333,42.6666667 L341.333333,128 L384,128 L384,42.6666667 L384,-4.26325641e-14 L341.333333,-4.26325641e-14 L256,-4.26325641e-14 Z M341.333333,341.333333 L256,341.333333 L256,384 L341.333333,384 L384,384 L384,341.333333 L384,256 L341.333333,256 L341.333333,341.333333 Z"/></g></g></symbol>
+<symbol id="ix-full-screen-exit" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(64.000000, 64.000000)"><path fill="currentColor" d="M128,-1.42108547e-14 L127.999,85.333 L128,85.3333333 L128,128 L127.999,127.999 L128,128 L85.3333333,128 L85.333,127.999 L2.7000624e-13,128 L2.7000624e-13,85.3333333 L85.333,85.333 L85.3333333,-1.42108547e-14 L128,-1.42108547e-14 Z M128,256 L128,298.666667 L127.999,298.666 L128,384 L85.3333333,384 L85.333,298.666 L2.7000624e-13,298.666667 L2.7000624e-13,256 L128,256 Z M298.666667,-1.42108547e-14 L298.666,85.333 L384,85.3333333 L384,128 L298.666,127.999 L298.666667,128 L256,128 L256,-1.42108547e-14 L298.666667,-1.42108547e-14 Z M384,256 L384,298.666667 L298.666,298.666 L298.666667,384 L256,384 L256,256 L384,256 Z"/></g></g></symbol>
+<symbol id="ix-image" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(64.000000, 64.000000)"><path fill="currentColor" d="M1.42108547e-14,384 L1.42108547e-14,1.45661261e-11 L384,1.45661261e-11 L384,384 L1.42108547e-14,384 Z M109.226667,185.6 L42.666,292.548 L42.666,341.333 L341.333,341.333 L341.333,307.413 L277.333333,243.413333 L211.84,308.906667 L109.226667,185.6 Z M341.333,42.666 L42.666,42.666 L42.666,211.877 L104.106667,113.066667 L214.826667,245.76 L277.333333,183.253333 L341.333,247.253 L341.333,42.666 Z M245.333333,85.3333333 C263.006445,85.3333333 277.333333,99.6602213 277.333333,117.333333 C277.333333,135.006445 263.006445,149.333333 245.333333,149.333333 C227.660221,149.333333 213.333333,135.006445 213.333333,117.333333 C213.333333,99.6602213 227.660221,85.3333333 245.333333,85.3333333 Z"/></g></g></symbol>
+<symbol id="ix-compare" viewBox="0 0 512 512"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M313.848 441.686L344.014 411.52L295.098 362.603L469.333 362.603L469.333 319.936L295.098 319.936L344.014 271.019L313.848 240.853L213.333 341.269L313.848 441.686ZM198.144 70.1849L298.667 170.603L198.144 271.018L167.978 240.852L216.893 191.936L42.6666 191.936L42.6666 149.269L216.896 149.269L167.978 100.351L198.144 70.1849Z"/></symbol>
+<symbol id="ix-layers" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(42.666667, 53.973333)"><path fill="currentColor" d="M378.986667,273.557333 L426.666667,297.386667 L213.333333,404.053333 L3.55271368e-14,297.386667 L47.68,273.557333 L213.333333,356.396117 L378.986667,273.557333 Z M379.008,178.180039 L426.666667,202.026667 L213.333333,308.693333 L3.55271368e-14,202.026667 L47.6586667,178.180039 L213.333333,261.036117 L379.008,178.180039 Z M213.333333,1.42108547e-14 L426.666667,106.666667 L213.333333,213.333333 L3.55271368e-14,106.666667 L213.333333,1.42108547e-14 Z M213.333333,47.68 L95.3813333,106.666667 L213.333333,165.632 L331.264,106.666667 L213.333333,47.68 Z"/></g></g></symbol>
+<symbol id="ix-zoom-in" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(42.666667, 42.666667)"><path fill="currentColor" d="M170.666667,7.10542736e-15 C264.768,7.10542736e-15 341.333333,76.5653333 341.333333,170.666667 C341.333333,210.048 327.786667,246.250667 305.322667,275.136 L305.322667,275.136 L426.624,396.458667 L396.458667,426.624 L275.136,305.322667 C246.250667,327.786667 210.048,341.333333 170.666667,341.333333 C76.5653333,341.333333 7.10542736e-15,264.768 7.10542736e-15,170.666667 C7.10542736e-15,76.5653333 76.5653333,7.10542736e-15 170.666667,7.10542736e-15 Z M170.666667,42.6666667 C100.074667,42.6666667 42.6666667,100.074667 42.6666667,170.666667 C42.6666667,241.258667 100.074667,298.666667 170.666667,298.666667 C241.258667,298.666667 298.666667,241.258667 298.666667,170.666667 C298.666667,100.074667 241.258667,42.6666667 170.666667,42.6666667 Z M192,85.3333333 L192,149.333333 L256,149.333333 L256,192 L192,192 L192,256 L149.333333,256 L149.333333,192 L85.3333333,192 L85.3333333,149.333333 L149.333333,149.333333 L149.333333,85.3333333 L192,85.3333333 Z"/></g></g></symbol>
+<symbol id="ix-zoom-out" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(42.666667, 42.666667)"><path fill="currentColor" d="M170.666667,7.10542736e-15 C264.768,7.10542736e-15 341.333333,76.5653333 341.333333,170.666667 C341.333333,210.048 327.786667,246.250667 305.322667,275.136 L305.322667,275.136 L426.624,396.458667 L396.458667,426.624 L275.136,305.322667 C246.250667,327.786667 210.048,341.333333 170.666667,341.333333 C76.5653333,341.333333 7.10542736e-15,264.768 7.10542736e-15,170.666667 C7.10542736e-15,76.5653333 76.5653333,7.10542736e-15 170.666667,7.10542736e-15 Z M170.666667,42.6666667 C100.074667,42.6666667 42.6666667,100.074667 42.6666667,170.666667 C42.6666667,241.258667 100.074667,298.666667 170.666667,298.666667 C241.258667,298.666667 298.666667,241.258667 298.666667,170.666667 C298.666667,100.074667 241.258667,42.6666667 170.666667,42.6666667 Z M256,149.333333 L256,192 L85.3333333,192 L85.3333333,149.333333 L256,149.333333 Z"/></g></g></symbol>
+<symbol id="ix-fit-to-screen" viewBox="0 0 512 512"><path fill="currentColor" d="M426.666667,1.42108547e-14 L426.666667,341.333333 L3.55271368e-14,341.333333 L3.55271368e-14,1.42108547e-14 L426.666667,1.42108547e-14 Z M384,42.6666667 L42.6666667,42.6666667 L42.6666667,298.666667 L384,298.666667 L384,42.6666667 Z M240.915055,208.915055 L271.084945,239.084945 L228.418278,281.751611 L213.333333,296.836556 L155.581722,239.084945 L185.751611,208.915055 L213.333333,236.48 L240.915055,208.915055 Z M102.248389,112.915055 L132.418278,143.084945 L104.853333,170.666667 L132.418278,198.248389 L102.248389,228.418278 L44.4967773,170.666667 L59.581722,155.581722 L102.248389,112.915055 Z M324.418278,112.915055 L382.169889,170.666667 L367.084945,185.751611 L324.418278,228.418278 L294.248389,198.248389 L321.813333,170.666667 L294.248389,143.084945 L324.418278,112.915055 Z M213.333333,44.4967773 L228.418278,59.581722 L271.084945,102.248389 L240.915055,132.418278 L213.333333,104.853333 L185.751611,132.418278 L155.581722,102.248389 L213.333333,44.4967773 Z" transform="translate(42.667 85.333)"/></symbol>
+<symbol id="ix-product" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(64.000000, 34.346667)"><path fill="currentColor" d="M192,7.10542736e-15 L384,110.851252 L384,332.553755 L192,443.405007 L1.42108547e-14,332.553755 L1.42108547e-14,110.851252 L192,7.10542736e-15 Z M127.999,206.918 L128,357.189 L170.666667,381.824 L170.666667,231.552 L127.999,206.918 Z M42.6666667,157.653333 L42.6666667,307.920144 L85.333,332.555 L85.333,182.286 L42.6666667,157.653333 Z M275.991,97.759 L150.413,170.595 L192,194.605531 L317.866667,121.936377 L275.991,97.759 Z M192,49.267223 L66.1333333,121.936377 L107.795,145.989 L233.374,73.154 L192,49.267223 Z"/></g></g></symbol>
+<symbol id="ix-reset" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(74.806872, 64.000000)"><path fill="currentColor" d="M351.859794,42.6666667 L351.859794,85.3333333 L283.193855,85.3303853 C319.271288,116.988529 341.381875,163.321355 341.339886,213.803851 C341.27474,291.98295 288.098183,360.121539 212.277591,379.179704 C136.456999,398.237869 57.3818117,363.341907 20.3580507,294.485411 C-16.6657103,225.628916 -2.17003698,140.420413 55.5397943,87.68 C63.6931909,100.652227 75.1888658,111.189929 88.8197943,118.186667 C59.4998648,141.873553 42.4797783,177.560832 42.5264609,215.253333 C43.5757012,285.194843 100.577082,341.341203 170.526461,341.333333 C234.598174,342.388718 289.235113,295.138227 297.4321,231.584253 C303.556287,184.101393 282.297007,138.84385 245.195596,112.637083 L245.193128,192 L202.526461,192 L202.526461,42.6666667 L351.859794,42.6666667 Z M127.859794,-1.42108547e-14 C151.423944,-1.42108547e-14 170.526461,19.1025173 170.526461,42.6666667 C170.526461,66.230816 151.423944,85.3333333 127.859794,85.3333333 C104.295645,85.3333333 85.1931276,66.230816 85.1931276,42.6666667 C85.1931276,19.1025173 104.295645,-1.42108547e-14 127.859794,-1.42108547e-14 Z"/></g></g></symbol>
+<symbol id="ix-play" viewBox="0 0 512 512"><path fill="currentColor" fill-rule="evenodd" d="M0,4.26325641e-14 L298.666667,149.333333 L0,298.666667 L0,4.26325641e-14 Z M42.6666667,64 L42.6666667,234.666667 L213.333333,149.343338 L42.6666667,64 Z" transform="translate(128 106.667)"/></symbol>
+<symbol id="ix-document" viewBox="0 0 512 512"><g stroke="none" stroke-width="1" fill-rule="evenodd"><g transform="translate(106.666667, 64.000000)"><path fill="currentColor" d="M192,0 L-1.42108547e-14,0 L-1.42108547e-14,384 L298.666667,384 L298.666667,106.666667 L192,0 Z M256,341.333333 L42.6666667,341.333333 L42.6666667,42.6666667 L128,42.6666667 L128,170.666667 L256,170.666667 L256,341.333333 Z M256,128 L170.666667,128 L170.666667,42.6666667 L174.293333,42.6666667 L256,124.373333 L256,128 Z"/></g></g></symbol>
+<symbol id="ix-monitoring" viewBox="0 0 512 512"><path fill="currentColor" fill-rule="evenodd" d="M384,1.42108547e-14 L384,384 L1.42108547e-14,384 L1.42108547e-14,1.42108547e-14 L384,1.42108547e-14 Z M341.333333,42.6666667 L42.6666667,42.6666667 L42.6666667,341.333333 L341.333333,341.333333 L341.333333,42.6666667 Z M304.154621,212.714848 L320.618486,240.154621 L306.898599,248.386553 L200.231932,312.386553 L187.149827,320.235817 L178.687195,307.54187 L152.512,268.288 L94.9333333,311.466667 L82.1333333,321.066667 L62.9333333,295.466667 L75.7333333,285.866667 L146.844444,232.533333 L160.375293,222.385197 L169.757249,236.45813 L196.842667,277.077333 L290.434735,220.94678 L304.154621,212.714848 Z M297.161513,84.0893658 L321.243968,105.161513 L310.707894,117.20274 L236.041227,202.536074 L226.800665,213.096717 L215.124797,205.312805 L162.773333,170.432 L97.3745604,245.20274 L86.8384867,257.243968 L62.7560325,236.17182 L73.2921062,224.130593 L147.958773,138.79726 L157.199335,128.236617 L168.875203,136.020529 L221.205333,170.88 L286.62544,96.1305929 L297.161513,84.0893658 Z" transform="translate(64 64)"/></symbol>
+<symbol id="ix-shield" viewBox="0 0 512 512"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M426.667 83.84L256.449 42.6667L85.3333 84.0906V222.17L85.6066 234.757C90.307 342.173 154.658 406.492 203.005 439.908L213.844 447.077L226.278 454.545L237.099 460.417L244.321 464.007L250.046 466.651L256.449 469.333L262.574 466.77L274.99 460.808L283.171 456.434L292.41 451.089L307.828 441.179L318.865 433.262C367.657 396.631 427.176 329.435 426.614 219.803L426.495 194.383L426.446 101.099L426.667 83.84ZM128.03 114.529L256.729 85.3334L383.755 114.108L383.82 175.436L384 211.725L383.654 227.318C379.513 309.134 338.905 369.555 273.217 415.715L258.875 425.308L256.601 426.667L247.464 420.932L235.415 412.78C172.542 368.302 132.094 307.73 128.319 226.979L128 211.895L128.03 114.529Z"/></symbol>
+</svg>
+<section id="welcome" aria-labelledby="wTitle" hidden>
+ <div class="w-page">
+  <div class="w-brand"><svg><use href="#wave"/></svg>录微 Studio<span>赛前版 · 在线演示</span></div>
+  <div class="w-main">
+   <div class="w-copy">
+    <h1 id="wTitle">从一份录波开始</h1>
+    <p>查看保护何时动作，断路器何时分闸。</p>
+    <div class="w-actions">
+     <button id="openPair" disabled aria-keyshortcuts="Control+o"><svg><use href="#folder"/></svg>打开录波文件</button>
+     <button id="tryDemo" class="online">查看 22 个案例<svg><use href="#arrow"/></svg></button>
+    </div>
+    <div class="w-tip">在波形上定位首动，再看断路器分合闸。<br>导入录波与定值重算请使用本机版。</div>
+    <button id="openBatch" disabled>打开文件夹<svg><use href="#arrow"/></svg></button>
+    <p role="alert" id="wError"></p>
+    <button id="wResume" hidden></button>
+   </div>
+   <button id="wMachine" aria-label="查看分合闸机构演示">
+    <span class="w-image"><canvas id="wPoster" width="960" height="840" aria-hidden="true"></canvas></span>
+    <span class="w-legend"><i></i>查看分合闸演示</span>
+   </button>
+  </div>
+  <div class="w-foot">继电保护故障复核<span>仅供复盘 · 不连接保护装置</span></div>
+ </div>
+</section>
+<dialog id="mechanism" aria-labelledby="motionTitle">
+ <div class="m-layout">
+  <div class="m-head"><h2 id="motionTitle">断路器分合闸</h2><span>机构示意</span><button id="mClose" aria-label="关闭演示" autofocus><svg><use href="#close"/></svg></button></div>
+  <div class="m-stage">
+   <div class="m-model"><canvas id="motionFilm" width="960" height="840" role="img" aria-label="三相触头、连杆与弹簧联动"></canvas><canvas id="motionPS" width="1080" height="720" role="img" aria-label="西门子模型三相触头行程" hidden></canvas><canvas id="motion3D" aria-label="可旋转的触头剖面" hidden></canvas></div>
+   <div class="m-side">
+    <div class="m-switch"><button aria-pressed="true" id="mFilm">机构联动</button><button id="mPs" aria-pressed="false">西门子</button><button aria-pressed="false" id="mCad">三维剖面</button></div>
+    <div id="mHint">拖动滑杆，观察触头、连杆和弹簧。画面取最接近的渲染姿态。</div>
+    <div id="mOrbit" hidden><label>剖切深度 <input id="mCut" type="range" min="0" max="50" value="50"></label><button id="mReset">复位</button></div>
+    <div class="m-state" id="mState"></div>
+    <div class="m-row">模型开距<b id="mGap"></b></div>
+    <div class="m-row" id="mAngle">曲柄转角<b id="mCrank"></b></div>
+    <div class="m-row" id="mElastic">弹簧长度<b id="mSpring"></b></div>
+    <div class="m-row" id="mHeight" hidden>触头顶面高度<b id="mTip"></b></div><div id="mNote">F-103 示例只记录分合位置。28 mm 行程与每次 40 ms 过渡均为教学设定，画面分段慢放。</div>
+   </div>
+  </div>
+  <div class="m-bar">
+   <div class="m-tools"><button id="mPlay">播放</button><output id="mTime"></output><div id="mEvents"></div></div>
+   <div id="mWave" hidden><canvas id="mTrace" width="1800" height="104" role="img" aria-label="F-103 示例 A、B、C 相电流"></canvas><i id="mNeedle"></i></div>
+   <input type="range" id="mSeek" min="0" max="586" value="0" step="1" aria-label="示例回放时间，毫秒">
+   <div class="m-caption"><span>F-103　分闸 → 重合 → 再分闸</span><button id="mJump" hidden>查看此刻录波 <svg><use href="#arrow"/></svg></button></div>
+  </div>
+ </div>
+</dialog>
+<section id="projectView" aria-label="录微工作区" hidden></section>
+<section id="launch" aria-label="录微工作台" hidden>
+ <div class="lh-bar"><div class="lh-limit">
+  <button id="filmStart" title="播放录微演示片" aria-label="录微 Studio，播放演示片">
+   <svg class="lh-mark" viewBox="0 0 40 36" fill="none" aria-hidden="true"><path d="M2 20h7L16 4l8 28 7-16h7" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="4.5"/></svg>
+   <b>录微</b><span>Studio</span>
+  </button>
+  <nav aria-label="首页导航">
+   <button id="lhHome" aria-current="page">工作台</button>
+   <button id="lhDesk">工作区</button>
+   <button id="lhList">批次记录</button>
+   <button id="lhSettings">定值重算</button>
+   <button id="lhGuide">设备导览</button>
+  </nav>
+  <div class="lh-tools">
+   <span class="lh-offline">离线只读</span>
+   <button id="lhFile" title="选择 CFG、DAT 和配套文件"><svg aria-hidden="true"><use href="#docs"/></svg>导入文件</button>
+   <button id="lhFolder" title="导入目录及子目录"><svg aria-hidden="true"><use href="#folder"/></svg>导入目录</button>
+  </div>
+ </div></div>
+ <div class="lh-feature">
+  <div class="lh-limit">
+   <div class="lh-copy">
+    <div class="lh-kicker"><span id="lhSource"></span><i></i><span id="lhBay"></span></div>
+    <h2 id="lhTitle" tabindex="-1"></h2>
+    <p id="lhSummary" aria-live="polite"></p>
+    <div class="lh-actions">
+     <button id="lhOpen">进入复盘 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+     <button id="lhCheck"><svg aria-hidden="true"><use href="#shield"/></svg>联合复核</button>
+    </div>
+    <div class="lh-pager">
+     <button id="lhPrev" aria-label="上一条录波"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
+     <span id="lhCurrent"></span><i></i><span id="lhCount"></span>
+     <button id="lhNext" aria-label="下一条录波"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+   </div>
+   <button id="lhPlate" title="打开设备导览"><img id="lhPhoto" alt="" fetchpriority="high" src="./opening/contact.png"><img id="lhClosed" alt="" src="./opening/closed.png" hidden><span id="lhCaption"></span></button>
+  </div>
+ </div>
+ <div class="lh-limit">
+  <div class="lh-review">
+   <section class="lh-trace">
+    <div class="lh-row">
+     <h3>电流录波<span class="lh-amp">/ A</span></h3>
+     <div id="lhPhases" aria-label="显示或隐藏相电流"></div>
+     <button id="lhAnalysis">录波分析 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <div id="lhScope">
+     <canvas id="lhPlot" tabindex="0" role="button" aria-label="三相二次电流。用左右键移动游标，回车打开分析页"></canvas>
+     <div id="lhTip" hidden></div>
+     <span id="lhMissing" hidden>这条记录没有可显示的三相电流</span>
+    </div>
+   </section>
+   <section class="lh-events">
+    <div class="lh-row"><h3>动作时序</h3><select id="lhWindow" aria-label="合位窗"></select></div>
+    <div id="lhTimes"></div>
+   </section>
+  </div>
+  <section class="lh-library">
+   <div class="lh-row">
+    <h3>批次记录 <span id="lhTotal"></span></h3>
+    <div id="lhGroups"></div>
+    <label><svg aria-hidden="true"><use href="#glass"/></svg><input id="lhFind" type="search" placeholder="搜索记录或回路" aria-label="搜索记录或回路"></label>
+   </div>
+   <div class="lh-columns" aria-hidden="true"><span>记录名称</span><span>回路</span><span>首动时刻</span><span>复核结果</span><span></span></div>
+   <div id="lhResults"></div>
+  </section>
+ </div>
+</section>
+<header class="top">
+ <button id="openRail" aria-label="打开功能导航" aria-controls="ixRail" aria-expanded="false"><svg><use href="#list"/></svg></button>
+ <button id="menu" aria-controls="catalog" aria-expanded="false" aria-label="切换录波清单"><svg class="ix"><use href="#ix-table"/></svg></button>
+ <button id="studioIntro" class="brand" aria-label="回到工作台" title="回到工作台">返回<span class="studioName">工作区</span></button>
+ <h1>继电保护复核台</h1>
+ <span class="offline"><i></i>离线只读</span>
+ <nav>
+  <input type="file" id="files" hidden multiple accept=".cfg,.dat,.json,.csv,.e2p,.epz,.txt">
+  <input type="file" id="directory" hidden webkitdirectory multiple>
+  <div class="importGroup" role="group" aria-label="导入本地录波">
+   <button id="import" class="primary" aria-label="批量导入" title="选择一个或多个文件"><svg aria-hidden="true"><use href="#docs"/></svg><span><span class="wide">导入</span>文件</span></button>
+   <button id="importFolder" aria-label="选择文件夹，包含子目录" title="选择文件夹，包含所有子目录，保留同名案例的路径"><svg aria-hidden="true"><use href="#folder"/></svg><span><span class="wide">导入</span>目录</span></button>
+  </div>
+  <button id="adjust" aria-label="定值重算"><svg aria-hidden="true"><use href="#tune"/></svg><span><span class="wide">定值</span>重算</span></button>
+  <button id="diagnose" title="多智能体联合复核" aria-label="联合复核" aria-haspopup="dialog"><svg><use href="#shield"/></svg><span><span class="wide">联合</span>复核</span></button>
+  <button id="notes" title="查看本次会话的人工交接单" disabled><svg><use href="#mark"/></svg><span>交接单</span><b id="noteCount" hidden>0</b></button>
+  <button id="download" disabled popovertarget="exports"><svg><use href="#down"/></svg>导出<svg class="mini"><use href="#caret"/></svg></button>
+ </nav>
+ <button id="guide" title="设备导览" aria-label="设备导览"><svg class="ix"><use href="#ix-product"/></svg></button>
+</header>
+<nav id="ixRail" aria-label="工作区导航">
+ <button id="slideRail" aria-label="展开导航" aria-expanded="false"><svg class="ix"><use href="#ix-double-chevron-right"/></svg></button>
+ <div id="sections"></div>
+ <div id="appearance"></div>
+</nav>
+<section id="inventory" hidden aria-label="录波目录"></section>
+<dialog id="scopeView" aria-label="多轨录波"></dialog>
+<dialog id="exhibit" aria-label="设备导览"></dialog>
+<div popover id="exports"></div>
+<div class="shell">
+ <button type="button" id="shade" aria-label="收起录波清单"></button>
+ <aside id="catalog">
+  <div class="indexHead">
+   <div class="between"><strong>录波清单</strong><span id="count"></span><button id="hide" aria-label="关闭录波清单"><svg><use href="#close"/></svg></button></div>
+   <div class="sources"><button id="example" aria-pressed="true">示例</button><button id="pairs" aria-pressed="false" title="两份同录波不同剩磁假设的仿真回放">剩磁对照</button><button id="osc" aria-pressed="false" title="OscGrid 的 5 份公开录波，查看位置和命令">实录</button><a href="./oscgrid.txt" target="_blank" rel="noopener">来源</a><button id="local" aria-pressed="false">本地</button></div>
+   <div class="search"><svg><use href="#glass"/></svg><input id="query" type="search" placeholder="搜索录波、回路或故障" aria-label="搜索录波"></div>
+   <div id="filters" aria-label="按状态筛选"></div>
+  </div>
+  <div id="cases" aria-label="案例列表"></div>
+  <button id="drop"><svg><use href="#folder"/></svg><span><b>拖入录波及配套文件</b><small>CFG / DAT　定值　事件日志</small></span></button>
+ </aside>
+ <main id="desk">
+  <div id="heading"></div>
+  <nav id="tabs" aria-label="复核视图"></nav>
+  <article id="panel"></article>
+ </main>
+</div>
+<footer class="between"><span id="runInfo" aria-live="polite">准备本机回放</span><span>离线复核 · 不写入装置</span><button id="changeTheme" aria-label="切换深浅配色">浅色</button></footer>
+<div id="drag" hidden>松开文件，导入一批新录波</div>
+<div id="busy" role="status" hidden><div><svg><use href="#wave"/></svg><strong id="progress">正在读取录波</strong><span id="clock"></span></div></div>
+<div id="notice" role="alert" hidden></div>
+<dialog id="settings">
+ <div class="between"><h2>重算当前批次</h2><button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+ <p class="muted" id="editScope"></p>
+ <form id="recalc">
+  <div class="three">
+    <label>限时（秒）<input type="number" id="deadline" step="1" min="1" value="120" required></label>
+    <label>注入噪声 σ（二次 A）<input type="number" id="noise" min="0" step="any" value="0" required></label>
+    <label>指定母线或回路<input id="bus" placeholder="自动识别" title="自动识别唯一回路"></label>
+  </div>
+  <div class="between"><strong>定值覆盖</strong><button id="copyStages" type="button" class="text">载入当前案例定值</button></div>
+  <fieldset id="settingPlan">
+   <legend>定值应用范围</legend>
+   <div class="scopeChoices">
+    <label><input type="radio" name="target" value="case" id="scopeCase" checked>仅本案</label>
+    <label><input type="radio" name="target" value="bay" id="scopeBay">同一回路</label>
+    <label><input type="radio" name="target" value="all" id="scopeAll">整批严格</label>
+   </div>
+   <div id="planReadout" role="status" aria-live="polite"></div>
+  </fieldset>
+  <div id="stageFields"></div>
+  <label class="config">定值 JSON（留空沿用原值，码表和事件请随原案导入）<textarea id="override" spellcheck="false" placeholder='{"stages":[{"id":"I>","curve":"DT","ip_A":1.2,"delay_ms":40}]}' rows="5"></textarea></label>
+  <p id="problem" role="alert"></p>
+  <div class="between"><button id="restore" type="button">清除试验条件</button><button type="submit" class="apply">开始重算 <svg><use href="#arrow"/></svg></button></div>
+ </form>
+</dialog>
+<noscript>请在本机服务启动后，使用支持 JavaScript 的浏览器打开。</noscript>
+</body></html>

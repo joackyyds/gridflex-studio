@@ -1,0 +1,101 @@
+body:has(#welcome:not([hidden]))>:is(.top,.shell,#ixRail,#inventory,footer,#launch,#projectView){visibility:hidden}
+body:has(#welcome:not([hidden])) :is(#busy,#drag){inset:0;z-index:15;background:#101417ee;color:#f4f5f5}
+#welcome,#mechanism{font:15px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;color:#f2f4f5;letter-spacing:0;color-scheme:dark;--ice:#7ee7ce}
+#welcome{position:fixed;inset:0;overflow:auto;z-index:11;background:radial-gradient(ellipse 48% 65% at 75% 47%,#232d31 0%,transparent 90%),#101214}
+:is(#welcome,#mechanism) button{background:none;border:1px solid transparent;padding:0;box-shadow:none;color:inherit;border-radius:7px;font-weight:500;cursor:pointer;transition:color .15s,background-color .15s,border-color .15s}
+:is(#welcome,#mechanism) button:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+:is(#welcome,#mechanism) button:disabled{cursor:wait;opacity:.55}
+.w-page{width:min(86%,1430px);min-height:100%;margin:auto;display:flex;flex-direction:column}
+.w-brand,.w-foot{display:flex;align-items:center;gap:12px}
+.w-brand{padding:clamp(26px,5vh,62px) 0 16px;font-size:20px;font-weight:650;letter-spacing:-.4px}
+.w-brand svg{width:32px;height:32px;color:#0b2524;background:var(--ice);border-radius:8px;padding:3px;stroke-width:2}
+.w-brand span,.w-foot span{margin-left:auto;letter-spacing:0;font-size:13px;color:#afb7bb;font-weight:400}
+.w-brand span::before{display:inline-block;content:"";width:7px;height:7px;border-radius:50%;background:var(--ice);margin:0 9px 2px 0}
+.w-main{display:grid;align-items:center;grid-template-columns:46% 54%;flex:1;padding:3vh 0 5vh}
+.w-copy{padding-left:3%}
+#wTitle{font-size:clamp(34px,3.9vw,62px);letter-spacing:-.04em;line-height:1.24;margin:0 0 18px;font-weight:650;color:inherit}
+.w-copy p{color:#bfc5ca;font-size:clamp(15px,1.35vw,20px);margin:0;line-height:1.7}
+.w-actions{display:flex;gap:13px;flex-wrap:wrap;margin:clamp(28px,5vh,52px) 0 20px}
+#welcome .w-actions button{padding:0 clamp(12px,1.65vw,30px);font-size:16px;font-weight:600;height:52px;gap:12px;white-space:nowrap;border-color:#4b5157}
+#welcome .w-actions button:hover{background:#ffffff10;border-color:#838a92}
+#welcome #openPair,#mechanism #mPlay{background:var(--ice);border-color:transparent;color:#102322}
+#welcome #openPair:hover,#mechanism #mPlay:hover{background:#9bf1db}
+#openPair svg{width:21px;height:21px}
+.w-tip{font-size:14px;line-height:1.95;color:#9ea7ad;text-wrap:pretty}
+.w-tip b{font-family:Consolas,monospace;font-size:15px;color:#d7dde0;font-weight:400}
+#welcome #openBatch{font-size:14px;color:#cdd6da;margin-top:12px}
+#welcome #openBatch svg{width:15px}
+#welcome #openBatch:hover,#welcome #wMachine:hover .w-legend{color:var(--ice)}
+#welcome #wResume{display:flex;max-width:100%;margin-top:18px;color:var(--ice);font-size:15px;overflow-wrap:anywhere;text-align:left}
+#welcome #wError:not(:empty){font-size:14px;color:#ffc294;margin-top:14px;overflow-wrap:anywhere}
+#welcome #wMachine{display:flex;flex-direction:column;gap:12px;min-width:0}
+.w-image{width:100%;display:grid;place-items:center;aspect-ratio:8/7;max-height:62vh;position:relative}
+.w-image img,.w-image canvas{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+.w-legend{display:flex;gap:10px;align-items:center;color:#c2cbd0;font-size:14px}
+.w-legend i{width:24px;height:24px;border:1px solid #879299;border-radius:50%;display:grid;place-items:center}
+.w-legend i:before{content:"";border:5px solid transparent;border-left:7px solid currentColor;transform:translateX(4px)}
+.w-foot{font-size:13px;color:#969fa5;border-top:1px solid #ffffff18;padding:20px 0 clamp(20px,4vh,54px)}
+.w-foot span{color:inherit}
+#projectView .wk-top button.wk-start{width:auto;padding:0 6px;gap:5px;color:#d6dcdf}
+.wk-start svg{transform:rotate(180deg)}
+#projectView .wk-main .wk-compare{margin:12px 0;padding:0 12px;height:34px;gap:9px;background:#7ee7ce;color:#112321;font-weight:600}
+#projectView .wk-main .wk-compare:hover{background:#a2f3df}
+#mechanism{padding:0;border:1px solid #41484f;width:min(1100px,96vw);max-width:none;max-height:96dvh;margin:auto;overflow:auto;background:#131619;border-radius:14px}
+#mechanism::backdrop{background:#060809dc}
+.m-layout{padding:18px 28px 22px}
+.m-head,.m-tools,.m-row,.m-caption,.m-switch,#mEvents{display:flex;align-items:center;gap:12px}
+.m-head{border-bottom:1px solid #30373e;padding-bottom:14px}
+#mClose{margin-left:auto}
+#mechanism #mClose{width:36px;height:36px}
+#mClose svg{width:22px;height:22px}
+#mechanism h2{font-size:19px;font-weight:600;color:inherit;margin:0}
+.m-head span,#mNote,.m-caption,#mHint{font-size:13px;color:#a7b2bb}
+.m-stage{display:grid;grid-template-columns:1fr min(33%,300px);gap:20px;align-items:center;padding:16px 0}
+.m-model{position:relative;height:clamp(350px,57vh,595px);background:radial-gradient(ellipse,#283338,transparent 74%)}
+.m-model canvas{position:absolute;inset:0;object-fit:contain;width:100%;height:100%;display:block}
+#motion3D{touch-action:none;cursor:grab;object-fit:fill}
+#motion3D:active{cursor:grabbing}
+.m-switch{gap:4px;background:#090b0c;padding:4px;border-radius:8px}
+#mechanism .m-switch button{flex:1;height:34px;font-size:14px;color:#acb6bc}
+#mechanism .m-switch button[aria-pressed=true]{background:#333a40;color:white}
+#mHint{margin:10px 0 20px;min-height:42px}
+.m-state{color:var(--ice);font-size:24px;font-weight:600;margin-bottom:8px}
+.m-row{justify-content:space-between;border-top:1px solid #30373e;padding:8px 0;color:#bcc6cd;font-size:14px}
+.m-row b,#mTime{color:#f2f4f5;font:16px Consolas,monospace}
+#mNote{padding-top:12px;line-height:1.7}
+.m-bar{border-top:1px solid #30373e;padding-top:15px}
+#mSeek{width:100%;height:30px;accent-color:var(--ice);padding:0;margin:8px 0 0;cursor:ew-resize}
+.m-caption{justify-content:space-between}
+#mechanism .m-tools button{padding:6px 12px;font-size:14px;border-color:#383f46}
+#mechanism #mPlay{min-width:76px;font-weight:600}
+#mEvents{margin-left:auto;gap:6px}
+#mechanism button:hover,#mechanism #mEvents button[aria-pressed=true]{background:#303b40}
+@media(max-width:980px){
+ .w-page{width:90%}.w-main{grid-template-columns:50% 50%}.w-copy{padding-left:0}
+ #welcome .w-actions button{height:48px;padding:0 13px;font-size:15px;gap:7px}
+}
+@media(max-width:760px){
+ #welcome{background:radial-gradient(ellipse 70% 45% at 50% 70%,#263237,transparent),#101214}
+ .w-page{width:88%}.w-brand{padding:21px 0 10px;font-size:17px}.w-brand svg{width:28px;height:28px}
+ .w-main{grid-template-columns:100%;gap:24px;padding:5vh 0 4vh}
+ .w-image{height:clamp(190px,34vh,345px)}
+ .w-actions{gap:10px;margin:22px 0 12px}.w-tip{font-size:13px}
+ #welcome .w-actions button{padding:0 10px;flex:1}
+ .w-foot{font-size:0;gap:0}.w-foot span{margin:0 auto;font-size:12px}
+ .m-layout{padding:12px 14px}.m-stage{display:flex;flex-direction:column;gap:8px;padding:0 0 12px}
+ .m-model{width:100%;height:clamp(175px,34dvh,310px)}.m-side{width:100%}
+ #mHint{margin:6px 0;min-height:0}.m-state{font-size:17px;margin:0}.m-row{display:inline-flex;flex-direction:column;width:31.7%;font-size:12px;gap:3px;border:0;padding:4px 0}
+ .m-row b,#mTime{font-size:14px}#mNote{padding-top:2px;font-size:12px}
+ .m-tools{flex-wrap:wrap;gap:6px}#mEvents{width:100%;justify-content:space-between}
+ #mechanism #mEvents button{flex:1;font-size:12px;padding:6px 2px}
+ .m-caption{font-size:11px}
+}
+@media(max-width:370px){.w-actions{flex-direction:column}.w-actions button{flex-basis:44px!important}.w-brand span{font-size:11px}}
+#mOrbit{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:10px}#mOrbit label{display:flex;align-items:center;gap:6px}#mCut{width:95px;accent-color:var(--ice)}#mechanism #mReset{color:var(--ice)}
+#mechanism #mJump{color:var(--ice);font-size:13px}
+#mWave{cursor:crosshair;position:relative;height:clamp(27px,5vh,52px);margin:8px 8px 0}
+#mTrace{width:100%;height:100%}
+#mNeedle{position:absolute;top:0;bottom:0;background:#fafafa;width:1px}
+#mechanism #mSeek{display:block;margin:0}
+#mechanism .m-model{height:clamp(325px,54vh,595px)}
+@media(max-width:760px){#mechanism .m-model{height:clamp(148px,28dvh,305px)}}

@@ -1,0 +1,139 @@
+#consult{margin:auto;padding:0;width:min(1264px,96vw);height:min(792px,94dvh);max-height:none;max-width:none;overflow:hidden;border:1px solid var(--ix-hair);border-radius:5px;background:var(--ix-fill);color:var(--ix-text);box-shadow:0 22px 72px #0005;font:14px/1.5 var(--head);font-variant-numeric:tabular-nums;--warn:#895100;--conflict:#ae1732}
+#consult[open],#reviewPage{display:flex;flex-direction:column}
+#consult::backdrop{background:#040a13b8}
+html[data-theme=night] #consult{--warn:#ffcc79;--conflict:#ff999b}
+#consult [hidden]{display:none}
+#consult header,#consult form,#consult .recap,#consult .recap>div,#consult .recap>small,#consult .stepHeading,#consult .toolTitle,#consult .probeLine,#consult .trialSet{display:flex;gap:12px;align-items:center}
+#consult header{padding:12px 22px;border-bottom:1px solid var(--ix-hair);flex:none}
+#consult #caseOutline{margin-right:auto;padding-left:14px;border-left:1px solid var(--ix-hair);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#consult :is(h2,h3,h4,p,ol,li){color:inherit;margin:0;letter-spacing:0;height:auto;text-transform:none;white-space:normal;line-height:1.55}
+#consult h2{font-size:18px;flex:none}
+#consult h3{font-size:21px}
+#consult h4{font-size:14px;margin-bottom:8px;font-weight:600}
+#consult p,#consult li{line-height:1.7;overflow-wrap:anywhere}
+#consult small,#consult code,#caseProgress{color:var(--ix-dim);font-size:12px;overflow-wrap:anywhere}
+#consult small,#consult code{display:block}
+#consult button,#consult input{margin:0;background:none;border:1px solid var(--ix-hair);color:var(--ix-text);height:auto;min-height:34px;width:auto;border-radius:3px;font:500 14px/20px var(--head);padding:6px 12px;box-shadow:none;white-space:nowrap}
+#consult button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+#consult #agentExport,#consult #agentClose{display:flex;align-items:center;gap:8px;justify-content:center}
+#consult #agentClose{border:none;padding:6px;min-width:34px}
+#consult #agentClose svg{width:20px;height:20px}
+#consult input{margin:0;background:var(--ix-bg);flex:1;min-width:0}
+#consult :is(button,input,summary):focus-visible{outline:2px solid var(--ix-accent);outline-offset:-2px}
+#consult button:hover:enabled,#consult summary:hover{background:var(--ix-muted);color:var(--ix-accent)}
+#consult .primary{background:var(--ix-accent);color:var(--ix-bg);border-color:var(--ix-accent);font-weight:600}
+#consult #qwenRun,#consult #ctRun{border-color:var(--ix-accent);color:var(--ix-accent)}
+#consult .askLine{padding:14px 22px 12px;border-top:1px solid var(--ix-hair)}
+#consult .askLine label{color:var(--ix-dim);width:64px}
+#caseProgress{margin:6px 0 0 76px}
+#reviewPage{flex:1;min-height:0}
+#reviewPage:empty{align-items:center;justify-content:center;padding:16px;text-align:center;background:var(--ix-bg);color:var(--ix-dim)}
+#reviewPage:empty::before{content:"提交问题后在此查看复核结果。"}
+#reviewPage:empty[aria-busy=true]::before{content:"正在复核，请稍候…";color:var(--ix-accent)}
+#consult .recap,#consult .toolTitle{justify-content:space-between}
+#consult .recap{padding:15px 22px;background:var(--ix-bg);border-bottom:1px solid var(--ix-hair)}
+#consult .recap>div{border:0;padding:0}
+#consult .recap strong{color:inherit;font:600 18px/1.5 var(--head)}
+#consult .recap>small{gap:18px;font-size:13px;white-space:nowrap}
+#consult .state{display:inline-flex;align-items:center;gap:6px;width:auto;white-space:nowrap;font-size:12px;line-height:21px;color:var(--warn);font-weight:500}
+#consult .state::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+#consult .verified{color:var(--ix-hi)}
+#consult .conflict{color:var(--conflict)}
+#consult .recap .state{background:color-mix(in srgb,currentColor 11%,transparent);padding:2px 9px;border-radius:3px;font-size:13px}
+#consult .workgroup{display:grid;flex:1;min-height:0;grid-template-columns:clamp(212px,19vw,242px) minmax(0,1fr) clamp(242px,24vw,316px)}
+#consult .workgroup>*,#consult .toolGrid{min-width:0;overflow:auto}
+#consult .workgroup>*{padding:22px;scrollbar-width:thin}
+#consult .calls{padding-inline:0;border-right:1px solid var(--ix-hair)}
+#consult .calls h4{padding-inline:20px;color:var(--ix-dim);font-size:13px}
+#consult .calls button{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:center;padding:11px 16px;width:100%;border:0;border-radius:0;text-align:left;white-space:normal}
+#consult .calls b{font-weight:500}
+#consult .calls button>span:first-child{font-size:12px;color:var(--ix-dim)}
+#consult .calls .state::before{display:none}
+#consult .calls .verified{color:var(--ix-dim)}
+#consult [data-step][aria-pressed=true]{background:var(--ix-active);box-shadow:inset 3px 0 var(--ix-accent)}
+#consult [data-step][aria-pressed=true] b{color:var(--ix-accent);font-weight:600}
+#consult #agentDetail{background:var(--ix-bg);padding:22px 28px}
+#consult .stepHeading{justify-content:space-between;margin-bottom:6px}
+#consult .stepSummary{margin-bottom:15px;color:var(--ix-dim)}
+#consult .handoff{font-size:13px;line-height:1.65;margin-top:16px;padding:10px 12px;border-left:2px solid var(--ix-accent);background:var(--ix-fill);color:var(--ix-dim)}
+#consult .handoff b{font-weight:600;color:var(--ix-text)}
+#consult .followups button{display:block;font-size:13px;white-space:normal;text-align:left;color:var(--ix-accent);width:100%;margin:5px 0;padding:7px 10px;overflow-wrap:anywhere}
+#consult .followups h4{margin-bottom:8px}
+#consult .stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:14px 0}
+#consult .stamps>div{display:block;min-width:0;padding:0 18px;border:0;border-left:1px solid var(--ix-hair)}
+#consult .stamps>div:first-child{padding-left:0;border-left:none}
+#consult .stamps dt{font-size:13px;color:var(--ix-dim)}
+#consult .stamps dd{font:600 clamp(20px,2vw,28px)/1.45 var(--head);font-variant-numeric:tabular-nums;margin:2px 0;overflow-wrap:anywhere}
+#consult .stamps dd small{display:inline;font-size:13px;font-weight:400}
+#consult .toolGrid{margin:16px 0 10px}
+#consult table{width:100%;border-collapse:collapse;text-align:left;table-layout:auto}
+#consult :is(th,td){padding:8px 12px;color:var(--ix-text);border:0;border-bottom:1px solid var(--ix-hair);font:14px/1.5 var(--head);font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap;max-width:none}
+#consult th{color:var(--ix-dim);font-size:13px;background:var(--ix-fill)}
+#consult tr:hover td{background:var(--ix-active)}
+#consult .seekMs{color:var(--ix-accent);padding:1px;min-height:24px;border:0;font-size:14px;font-variant-numeric:tabular-nums}
+#consult #agentNotes{border-left:1px solid var(--ix-hair)}
+#consult h4:not(:first-child),#agentNotes>small,#agentNotes .llm{margin-top:20px}
+#consult ol{padding-left:20px}
+#consult li{margin:0 0 9px}
+#consult li::marker{color:var(--ix-dim)}
+#agentNotes p,#agentNotes li{font-size:13px}
+#consult .llm>b{display:block;margin:12px 0 3px;font-size:13px}
+#consult details{margin:0;padding:0;border:0;background:transparent}
+#consult .traceFields{display:block;color:var(--ix-text);border-top:1px solid var(--ix-hair);margin-top:14px;padding-top:2px}
+#consult .traceFields .toolTitle{margin:8px 0}
+#consult .traceFields p{font-size:13px;margin-bottom:6px}
+#consult summary{background:transparent;cursor:pointer;padding:8px 0;color:var(--ix-dim);overflow-wrap:anywhere;font-size:13px}
+#consult details details summary{padding:5px 0;font-size:12px}
+#consult summary b{margin-right:7px;color:var(--ix-text);font-weight:500}
+#consult pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:var(--ix-text);padding:12px;background:var(--ix-muted)}
+#consult .probeLine,#consult .trialSet{flex-wrap:wrap;margin:18px 0}
+#consult #testDelay{max-width:120px;min-width:70px}
+#trialRead{font-weight:700;color:var(--ix-accent)}
+#consult .trialSet button{font-size:13px;padding:5px 9px}
+@media(max-width:1080px){
+ #consult #agentDetail,#consult #agentNotes{padding:16px}
+ #consult .calls button{padding:13px 11px}
+ #consult :is(th,td){padding:8px;font-size:13px}
+ #consult .stamps>div{padding:0 8px}
+}
+@media(max-width:900px){
+ #consult{width:100%;height:100dvh;border:none;border-radius:0}
+ #consult header,#consult .askLine,#consult .recap{padding:10px 14px;gap:6px}
+ #consult form,#consult .recap{flex-wrap:wrap;gap:6px}
+ #consult #consultAsk{flex-basis:100%}
+ #consult button{padding:5px 8px;font-size:13px}
+ #consult .askLine label,#consult .recap>small{display:none}
+ #caseProgress{margin:5px 0 0}
+ #reviewPage{display:block;overflow:auto}
+ #consult .workgroup{display:block}
+ #consult .calls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 0;border:0}
+ #consult .calls h4{display:none}
+ #consult .calls button{padding:9px;grid-template-columns:1fr auto}
+ #consult .calls button>span:first-child{display:none}
+ #consult .calls b{font-size:13px}
+ #consult h2,#consult h3{font-size:18px}
+ #consult .recap strong{font-size:16px}
+ #consult #agentNotes{border:0}
+}
+@media(max-width:480px){
+ #consult header{display:grid;grid-template-columns:1fr auto auto;row-gap:0}
+ #consult #caseOutline{font-size:12px;padding:0;grid-column:1/-1;grid-row:2;border:0;max-width:calc(100vw - 28px)}
+ #consult #agentDetail,#consult #agentNotes{padding:14px 12px}
+ #consult .stamps>div{padding:0 7px}
+ #consult .stamps>div:last-child{padding-right:0}
+ #consult .stamps dt{font-size:12px}
+ #consult :is(th,td){padding:7px 4px;font-size:12px}
+ #consult .seekMs{padding:0;font-size:12px}
+ #consult .stepSummary{font-size:13px}
+ #consult .toolGrid{scrollbar-width:thin}
+ #consult header button{font-size:12px;padding-inline:5px}
+ #consult .calls button{padding:6px 8px}
+ #consult form button{padding:6px;font-size:12px}
+ #consult .stamps dd{font-size:17px}
+ #consult .stamps dd small{font-size:11px}
+}
+@media(max-height:520px) and (max-width:900px){
+ #consult .askLine{order:-1;padding-block:6px}
+ #consult header{order:-2}
+ #consult #consultAsk{flex-basis:130px}
+}

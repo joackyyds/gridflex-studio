@@ -1,0 +1,365 @@
+/* Measured against the Siemens iX React starter at 1 CSS px per reference px. */
+html[data-theme]{
+ --bar:48px;--base:0px;--ix-side:52px;--ix-width:52px;--ix-fill:#fff;--ix-bg:#f5f5f5;
+ --ix-text:#000028;--ix-dim:#44445a;--ix-hair:#d7d7dc;--ix-accent:#006b80;--ix-active:#dfe9eb;--ix-hi:#008572;
+ --ix-muted:#e8e8ec;--accent:var(--ix-accent);--head:"Segoe UI","Microsoft YaHei UI",sans-serif;
+ --ink:var(--ix-text);--txt:var(--ix-text);--paper:var(--ix-fill);--panel:var(--ix-fill);--railbg:var(--ix-fill);--back:var(--ix-bg);
+ --line:var(--ix-hair);--sub:var(--ix-dim);--hover:var(--ix-muted);--active:var(--ix-active);--well:var(--ix-active);
+}
+html[data-theme="night"]{
+ --ix-fill:#23233c;--ix-bg:#000028;--ix-text:#fff;--ix-dim:#bcbcc8;--ix-hair:#333353;
+ --ix-accent:#00cccc;--ix-active:#323250;--ix-hi:#00ffb9;--ix-muted:#30304c;--green:#48e1ca;
+ --ink:var(--ix-text);--accent:var(--ix-accent);--txt:#f1f1fa;--paper:var(--ix-fill);--panel:var(--ix-fill);--railbg:var(--ix-fill);--back:var(--ix-bg);
+ --line:var(--ix-hair);--sub:var(--ix-dim);--hover:var(--ix-muted);--active:var(--ix-active);--well:var(--ix-active);
+}
+html body{font:14px/1.43 var(--head);color:var(--ix-text);background:var(--ix-bg);overflow:hidden}
+body.ixWide{--ix-width:256px}
+@media(min-width:1281px){body.ixWide{--ix-side:256px}}
+html body #ixRail,html body .shell,html body #inventory{box-sizing:border-box;position:absolute;inset:var(--bar) 0 0 var(--ix-side);height:auto;width:auto}
+html body #inventory{z-index:6;background:var(--ix-bg);overflow:auto;padding:12px 32px 4px}
+body:has(#inventory:not([hidden])) .shell{visibility:hidden}
+html[data-theme] body header.top{position:relative;height:var(--bar);box-sizing:border-box;background:var(--ix-fill);border:0;border-bottom:1px solid #ffffff24;padding:0 14px 0 26px;gap:0;display:flex;align-items:center;box-shadow:none}
+html[data-theme] body header.top #studioIntro{font:700 16px/24px var(--head);white-space:nowrap;width:77px;min-width:77px;height:32px;gap:4px;letter-spacing:1px;padding:0;border:0;background:none;color:var(--ix-text);justify-content:flex-start}
+html[data-theme] body header.top #studioIntro svg{display:block;width:22px;height:22px;color:var(--ix-hi)}
+html[data-theme] body header.top #studioIntro .studioName{display:none}
+html[data-theme] body header.top h1{display:block;padding:0;font:400 16px/24px var(--head);border:none;margin:0 0 0 28px;white-space:nowrap;color:var(--ix-text);letter-spacing:0}
+html[data-theme] body header.top h1:before{content:'LuWei Studio　';font-weight:500}
+html body .top .offline{margin-left:24px;color:var(--ix-dim);font-size:12px}
+html body .top .offline i{background:var(--ix-hi)}
+html body .top nav{margin:0 14px 0 auto;gap:4px}
+html body .top nav :is(button,.primary),html body .top .importGroup button+button,#inventory button{
+ color:var(--ix-text);background:none;border:1px solid transparent;box-shadow:none;border-radius:2px;min-height:32px;height:32px;padding:4px 10px;font:500 14px/20px var(--head)}
+html body .top nav button:hover:not(:disabled),html body #inventory button:hover,html #ixRail button:hover{background:var(--ix-muted);color:var(--ix-text);border-color:transparent}
+html body .top nav button#download,html body #inventory .ixTitle button{color:var(--ix-accent);background:transparent;border:1px solid var(--ix-accent);font-weight:700}
+html body .top nav button#download:hover,html body #inventory .ixTitle button:hover{background:var(--ix-active)}
+html body .top #guide{width:26px;height:26px;min-width:26px;min-height:26px;background:#67677b;color:white;padding:3px;border:none;border-radius:50%}
+html body .top #guide:hover{background:#007480}
+html body .top #openRail{display:none}
+html body .top #menu{border:0;background:transparent}
+html body svg.ix,html body .top svg.ix{display:block;width:20px;height:20px;fill:currentColor;stroke:none;flex:none}
+html body>footer{display:none}
+html body #ixRail{inset:var(--bar) auto 0 0;display:flex;flex-direction:column;width:var(--ix-width);background:var(--ix-fill);z-index:8}
+html #ixRail button{display:flex;align-items:center;justify-content:flex-start;gap:14px;position:relative;width:100%;height:48px;padding:0 14px;min-height:0;border-radius:0;border:0;box-shadow:none;background:none;color:var(--ix-text);font:400 14px/20px var(--head);white-space:nowrap}
+html #ixRail svg.ix{width:24px;height:24px}
+html #ixRail #slideRail{width:32px;height:32px;margin:12px 10px;padding:4px;border-radius:2px;flex:none}
+html #ixRail #sections{flex:1;overflow:auto;scrollbar-width:none}
+html #ixRail #appearance{margin:8px 0 16px}
+html #ixRail #appearance button{height:36px}
+html #ixRail button[aria-current="page"]{background:var(--ix-active)}
+html #ixRail button[aria-current="page"]:before{content:"";background:var(--ix-hi);position:absolute;inset:0 auto 0 0;width:4px}
+html body:not(.ixWide) #ixRail span{display:none}
+html body:not(.ixWide) #ixRail button:is(:focus-visible,:hover) span{display:block;position:fixed;left:58px;background:var(--ix-fill);border:1px solid var(--ix-hair);box-shadow:0 2px 12px #0002;border-radius:3px;font:13px/18px var(--head);padding:6px 11px;z-index:15}
+html body #ixRail button:focus-visible{outline:2px solid var(--ix-accent);outline-offset:-3px}
+html #inventory .ixTitle{display:flex;align-items:start;justify-content:space-between;height:30px}
+html #inventory .ixTitle h2{font:700 20px/30px var(--head);letter-spacing:0;margin:0}
+html #inventory .ixTitle #resumeCase{width:144px}
+html #inventory p{margin:24px 0;font:400 14px/20.02px var(--head);color:var(--ix-text)}
+#inventory .ixGrid{display:flex;align-items:flex-start;gap:32px;flex-wrap:wrap}
+#inventory .ixList{width:min(720px,100%);overflow:auto;border-radius:3px}
+#inventory table{display:table;width:100%;min-width:340px;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:0;border:none;color:var(--ix-text)}
+#inventory th,#inventory td{background:var(--ix-fill);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 16px;border:0;border-bottom:1px solid var(--ix-hair);height:42px;box-sizing:border-box;font:14px/39px var(--head);color:inherit}
+#inventory th{font:700 13px/48px var(--head);height:49px}
+#inventory tr>*:last-child{text-align:right}
+#inventory tbody tr{cursor:pointer}
+#inventory tbody tr:hover td{background:var(--ix-active)}
+html #inventory td button{background:none;display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;max-width:100%;padding:0;border:none;font-weight:400}
+html #inventory .ixFind{display:grid;gap:12px;width:min(100%,302px)}
+html #inventory .ixFind label{font-size:14px;font-weight:600}
+html #inventory .ixFind input{height:36px;border:1px solid var(--ix-hair);background:var(--ix-fill);border-radius:2px;color:var(--ix-text);padding:0 12px;font:14px var(--head)}
+#inventory .ixFilters{display:flex;flex-wrap:wrap}
+html #inventory .ixFilters button[aria-pressed=true]{background:var(--ix-active);color:var(--ix-hi)}
+html #inventory .ixDesc{font-size:13px;color:var(--ix-dim)}
+html .shell #desk{background:var(--ix-bg)}
+html .shell :is(#catalog,.indexHead){background:var(--ix-fill)}
+html .shell #tabs{border-color:var(--ix-hair)}
+html .shell #tabs button[aria-pressed=true]{color:var(--ix-accent);border-color:var(--ix-accent)}
+html .shell :is(.plot,.timeline,.card,.box,.panel){border-radius:4px}
+html .shell :is(#filters,#cases) button[aria-current=true],html .shell #filters [aria-pressed=true]{background:var(--ix-active);color:var(--ix-text)}
+html .shell #cases button[aria-current=true]:before{background:var(--ix-hi)}
+html .shell #desk :is(.eyebrow,.params){color:var(--ix-dim)}
+html .shell #desk #heading h2{color:var(--ix-text)}
+html .shell #catalog .search input{background:var(--ix-bg);border:1px solid var(--ix-hair);color:var(--ix-text)}
+@media(max-width:1130px){
+ html body .top .offline{display:none}
+ html[data-theme] body header.top h1{font-size:14px;margin-left:12px}
+ html body .top nav :is(button,.primary),html body .top .importGroup button+button{padding:4px 6px;font-size:13px}
+}
+@media(max-width:950px){html[data-theme] body header.top h1{display:none}}
+@media(max-width:768px){
+ html[data-theme]{--ix-side:0px}
+ html body:not(.ixWide) #ixRail{display:none}
+ html body .top #openRail{display:flex;height:32px;min-height:0;align-items:center;justify-content:center;padding:4px;background:none;color:var(--ix-text);border:none}
+ html[data-theme] body header.top{padding-inline:9px;gap:4px}
+ html body .top nav{margin-right:3px;gap:1px}
+ html[data-theme] body header.top #studioIntro{min-width:52px;width:52px;font-size:14px}
+ html[data-theme] body header.top #studioIntro svg{width:16px;height:16px}
+ html body .top #menu{padding:3px}
+ html body #ixRail{box-shadow:6px 16px 32px #0004}
+}
+@media(max-width:584px){
+ html body .top nav :is(button,.primary),html body .top .importGroup button+button{padding:4px 5px;font-size:12px}
+ html body .top #guide{display:none}
+ html[data-theme] body header.top #studioIntro{min-width:auto;width:auto}
+ html[data-theme] body header.top #studioIntro svg{display:none}
+ html[data-theme] body header.top{padding-inline:3px;gap:1px}
+}
+@media(max-width:370px){html[data-theme] body header.top #studioIntro{display:none}html body .top #menu{padding:1px}}
+/* Interactive equipment replay */
+html body #studio{background:var(--ix-bg);color:var(--ix-text);--edge:var(--ix-hair);--label:var(--ix-text);--muted:var(--ix-dim);--ember:var(--ix-accent);--mono:Consolas,"Microsoft YaHei UI",monospace}
+html[data-theme="night"] #studio{color-scheme:dark}
+#studio .reviewBody{grid-template-columns:clamp(215px,17.5vw,294px) minmax(0,1fr) clamp(256px,20.5vw,340px)}
+html #studio :is(.sequence,.inspector){background:var(--ix-bg);border-color:var(--ix-hair);color:var(--ix-text);scrollbar-color:var(--ix-muted) transparent}
+html #studio .sequence{padding:17px 15px}
+html #studio .switchFile select,html #studio .intervalHead select{background:var(--ix-bg);color:var(--ix-text);border:0}
+html #studio .intervalHead select{background:var(--ix-fill);border-radius:2px}
+html #studio :is(.seqHead span,.measureHead,.inspector p,.inspector summary,.story button:not([aria-current=true]) code){color:var(--ix-dim)}
+html #studio :is(.studioTime,.contact,.intervalDelta){color:var(--ix-text)}
+html #studio .story button{border-radius:2px;padding-inline:27px 12px;font-size:14px}
+html #studio .story button:before{background:var(--ix-hair)}
+html #studio .story button:after{border-color:var(--ix-bg);background:var(--ix-dim)}
+html #studio .story button[aria-current=true]{background:var(--ix-active);color:var(--ix-hi);box-shadow:inset 3px 0 var(--ix-hi)}
+html #studio .story button[aria-current=true]:after{box-shadow:none;background:var(--ix-hi)}
+html #studio .story button:hover,html #studio .ends button:hover,html #studio .records button:hover,html #studio .guideLink:hover{color:var(--ix-accent);background:var(--ix-muted)}
+html #studio .guideLink,html #studio #exitStudio{display:flex;align-items:center;justify-content:space-between;width:100%;margin:8px 0 0;height:36px;padding:6px 11px;font-weight:600;border-radius:2px;color:var(--ix-accent);border:1px solid var(--ix-accent);background:none}
+html #studio .guideLink{flex-direction:row-reverse;background:var(--ix-fill);border-color:transparent;color:var(--ix-text)}
+html #studio #exitStudio svg{stroke:currentColor}
+html #studio #exitStudio:hover{color:var(--ix-text);background:var(--ix-active)}
+html #studio .contact:before{background:var(--ix-dim)}
+html #studio .amps meter::-webkit-meter-bar{background:var(--ix-hair)}
+html[data-theme="night"] #studio .amps.ph0{--phase:#25dfc1}
+html[data-theme="night"] #studio .amps.ph1{--phase:#ffb56a}
+html[data-theme="night"] #studio .amps.ph2{--phase:#91b4ff}
+html #studio .comparePoles{color:#001a24;background:var(--ix-hi);border:0;border-radius:2px;font-size:14px;height:35px;font-weight:600}
+html[data-theme="day"] #studio .comparePoles{color:white}
+html #studio .comparePoles:is(:hover,[aria-pressed=true]){background:var(--ix-accent);color:var(--ix-bg)}
+html #studio .studioTime{font-size:clamp(31px,2.5vw,43px);line-height:1.2;margin:4px 0;font-weight:550;letter-spacing:-.6px}
+html #studio .intervalDelta{font-weight:500;letter-spacing:0}
+html #studio .basis{min-height:38px}
+html #studio .scope{background:#080925;border-top:1px solid #333353;--sea:#080925}
+html #studio .scope button{border-radius:2px;background:#23233c;color:#f2f3f8}
+html #studio .scope #playTrace{background:#00cccc;border:0;border-radius:2px}
+html #studio .scope .duration{color:#e7eafb}
+html #studio .scope .history .atA{stroke:#00ffb9}
+html #studio .scope .history .spanFill{fill:#00d6b71e}
+html #studio .scope :is(.rTicks,.scale){color:#bfc7db}
+html #studio .scope input[type=range],html #studio .splitter input[type=range]{background:#62647d;height:3px}
+html #studio input[type=range]::-webkit-slider-thumb{background:#00cccc;border-color:#00cccc;border-radius:1px}
+html #studio .bayScene{isolation:isolate;background:radial-gradient(ellipse at 51% 42%,#334360 0,#142038 49%,#0a1027 84%);color:#fff}
+html #studio .bayScene:before{background:radial-gradient(#d6e6ff48 .65px,transparent .85px) center / 18px 18px;mask-image:linear-gradient(115deg,#0007,transparent 52%,#0008)}
+html #studio .bayScene:after{content:"";pointer-events:none;position:absolute;bottom:7%;left:22%;width:60%;height:10%;z-index:-1;background:radial-gradient(ellipse,#92b5eb22,transparent 67%)}
+html #studio .bayScene .glState{color:#fff}
+#studio .reviewHead{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;height:56px;z-index:2;padding:0 20px;pointer-events:none}
+#studio .reviewHead h2{font:700 20px/30px var(--head);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;margin:0}
+html #studio #stageFull{display:flex;gap:6px;background:#0a112777;font-size:13px;font-weight:500;height:32px;align-items:center;border-radius:2px;pointer-events:auto;color:#fff}
+html #studio #stageFull svg{width:17px;height:17px}
+html #studio #stageFull:hover{background:#273953;color:#4afada}
+html #studio .bayScene nav,html #studio .splitter,html #studio .navCube{padding:3px;border:1px solid #a3b5dd3d;border-radius:4px;background:#10162ee8;box-shadow:0 3px 12px #0002;gap:1px}
+html #studio .bayScene nav{top:57px;left:50%;right:auto;transform:translateX(-50%);width:max-content}
+html #studio .bayScene nav button,html #studio .splitter button{font-size:13px;border-radius:2px;color:#d2ddee}
+html #studio .bayScene button:hover{color:#fff;background:#2b3c5d}
+html #studio .bayScene button[aria-pressed=true]{color:#051b25;background:#72efda}
+html #studio .bayScene .pin{border-radius:2px;color:#ddebff;border:1px solid #99acd051;background:#111b34e6;box-shadow:none;font-size:12px}
+html #studio .pin:after{background:#afc6d4c9}
+html #studio .pin:before{background:#00f7bc;outline:2px solid #222c3f}
+html #studio .drawing{top:auto;bottom:17px;left:20px;font-family:var(--mono);line-height:1.5}
+html #studio .drawing strong{font-size:16px;margin:4px 0;color:#f9faff;letter-spacing:.1px;font-weight:550}
+html #studio .drawing span{color:#b4c6dc}
+html #studio .navCube{position:absolute;right:16px;bottom:17px;display:grid}
+html #studio .navCube button{width:31px;height:31px;display:grid;place-content:center;color:#e1ebf9;border-radius:2px}
+html #studio .navCube button svg{width:18px;height:18px}
+html #studio .bayScene:has(.capTime:not([hidden])) :is(.navCube,.drawing){display:none}
+html #studio .capTime.fixed{background:#00f0bf}
+html #studio .splitter{border-radius:4px;bottom:17px}
+html #studio .splitter label{border-color:#535d72}
+html #studio .cutAll{border-color:#394362}
+#studio .bayScene canvas{position:absolute;inset:0}
+@media(min-width:857px){
+ html #studio .bayScene canvas{top:58px;height:calc(100% - 72px)}
+ html #studio .bayScene:has(.capTime:not([hidden])) .splitter{left:18px}
+ html #studio .sequence,html #studio .inspector{padding-top:17px}
+}
+@media(max-height:825px){
+ html #studio .inspector,html #studio .sequence{padding:10px 13px}
+ html #studio .studioTime{font-size:28px}
+ html #studio .story button{height:35px}
+ html #studio .intervalDelta{font-size:23px}
+ html #studio .guideLink,html #studio #exitStudio{height:32px}
+}
+@media(max-width:1150px){
+ html #studio .reviewBody{grid-template-columns:200px minmax(0,1fr) 231px}
+ html #studio .drawing{display:none}
+ html #studio .sequence,html #studio .inspector{padding-inline:11px}
+ html #studio .story button{padding-left:24px;padding-right:6px;font-size:12px}
+ html #studio .bayScene nav button{font-size:12px;padding-inline:7px}
+}
+@media(max-width:856px){
+ html #studio .sequence{padding:7px 10px}
+ html #studio .guideLink{display:none}
+ html #studio #exitStudio{width:auto;height:32px;margin:0}
+ html #studio .story button{padding:5px 11px;height:48px}
+ html #studio .reviewHead{display:none}
+ html #studio .bayScene nav{top:10px}
+ html #studio .splitter{bottom:6px}
+ html #studio .navCube{bottom:auto;top:56px;right:5px}
+ html #studio .navCube button{height:25px;width:25px}
+ html #studio .bayScene:has(.capTime:not([hidden])) .splitter{bottom:3px}
+ html #studio .inspector{padding:15px}
+ html #studio .inspector .comparePoles{width:100%}
+}
+@media(max-width:480px){
+ html #studio .bayScene nav button{font-size:12px;padding-inline:5px}
+ html #studio .splitter button{font-size:12px;padding-inline:5px}
+ html #studio .navCube{display:none}
+}
+/* Focus mode. Open MCT 4.3.1, Espresso at 1440×940. */
+@media(min-width:857px){
+ body.inFocus{--bar:35px;--ix-side:0px;--ix-bg:#2c2c2c;--ix-fill:#464646;--ix-text:#eee;--ix-dim:#c7c7c7;--ix-hair:#484848;--ix-muted:#454545;--ix-accent:#00b9ed;--ix-active:#1e5062;--ix-hi:#00b9ed}
+ html body.inFocus #ixRail{display:none}
+ html[data-theme] body.inFocus header.top{height:35px;padding-inline:7px;gap:8px;background:#000;color:#eee}
+ html[data-theme] body.inFocus header.top #studioIntro{order:3}
+ html[data-theme] body.inFocus header.top h1{display:none}
+ html body.inFocus .top .offline{order:2;margin:0 12px}
+ html body.inFocus .top nav{margin:0 auto 0 0;gap:2px}
+ html body.inFocus .top nav button{background:transparent;font-size:12px;color:#e8e8e8;min-height:22px;height:22px;padding:1px 8px}
+ html body.inFocus .top nav #import{background:#007ea8;color:#fff}
+ html body.inFocus .top nav button svg{width:14px;height:14px}
+ html body.inFocus .top #guide{width:22px;height:22px;min-width:22px;min-height:22px}
+ html body.inFocus #studio{display:grid;grid-template-columns:300px minmax(0,1fr) 200px;grid-template-rows:24px minmax(235px,1fr) 26px;gap:8px 7px;padding:5px 0;background:#2c2c2c;overflow:auto}
+ .inFocus #studio .reviewBody{display:contents}
+ .inFocus #studio .sequence,.inFocus #studio .inspector{padding:0 7px 6px;grid-row:1/4;border-color:#464646;background:#2c2c2c;min-width:0}
+ .inFocus #studio .sequence{grid-column:1;border-right:2px solid #464646}
+ .inFocus #studio .inspector{grid-column:3;border-left:2px solid #464646}
+ .inFocus #studio .sequence .switchFile select{font-size:14px;color:#eee;height:25px;padding:0}
+ .inFocus #studio .seqHead{margin:10px 7px 5px}
+ .inFocus #studio .story button{height:29px;font-size:12px;font-weight:400}
+ .inFocus #studio .story button code,.inFocus #studio .ends code{font-size:12px}
+ .inFocus #studio .inspector .studioTime{font-size:26px;color:#eee}
+ .inFocus #studio .inspector .amps{grid-template-columns:28px minmax(0,1fr) 62px;font-size:12px}
+ .inFocus #studio .inspector .amps output{font-size:13px}
+ .inFocus #studio .inspector .intervalDelta{font-size:20px}
+ .inFocus #studio .inspector .intervalHead{flex-wrap:wrap}
+ .inFocus #studio .intervalHead select{max-width:100%;font-size:11px}
+ .inFocus #studio .inspector :is(.intervalHead,.studioMeasure){background:#484848;padding:4px 6px;font-size:12px;color:#efefef}
+ .inFocus #studio .inspector .measureHead{padding-top:3px}
+ .inFocus #studio .inspector p{font-size:12px}
+ html .inFocus #studio .bayScene{grid-column:2;grid-row:2;position:relative;margin-bottom:128px;min-height:215px;overflow:visible;background:radial-gradient(ellipse at center,#414a55,#1a1e24)}
+ html .inFocus #studio .reviewHead{top:-32px;height:24px;padding:0;left:0}
+ html .inFocus #studio .reviewHead h2{color:#ddd;font-size:16px;font-weight:600}
+ html .inFocus #studio #stageFull{color:#00b9ed;height:23px;padding:0 5px;font-size:12px;background:none}
+ html .inFocus #studio .bayScene canvas{top:0;height:100%}
+ html .inFocus #studio .bayScene nav{top:9px}
+ html .inFocus #studio .navCube,html .inFocus #studio .bayScene nav,html .inFocus #studio .splitter{background:#24272cde}
+ html .inFocus #studio .scope{grid-column:2;grid-row:2/4;align-self:end;margin:0;padding:0;border:0;background:#242424;z-index:1}
+ html .inFocus #studio .scopeTop{margin:0;height:30px;gap:9px;padding:2px 7px;font-size:11px}
+ html .inFocus #studio .scopeTop :is(button,#playTrace){font-size:11px;height:22px;padding:1px 8px;min-width:0}
+ html .inFocus #studio .scopeTop #playTrace{background:#007da8;color:white}
+ html .inFocus #studio .scopeTop .duration{font-size:12px}
+ html .inFocus #studio .history{height:72px}
+ html .inFocus #studio .scale{font-size:10px}
+ html .inFocus #studio footer{height:26px;margin-top:9px;padding:0 6px;background:#59554c;color:#eee}
+ html .inFocus #studio footer button{padding:1px;height:20px;font-size:13px}
+ html .inFocus #studio footer output{font-size:12px}
+ html .inFocus #studio .rTicks{font-size:10px;line-height:17px}
+ html .inFocus #studio .drawing{display:none}
+ @media(max-width:1100px){html body.inFocus #studio{grid-template-columns:215px minmax(0,1fr) 192px}}
+ @media(max-height:660px){html body.inFocus #studio{grid-template-rows:24px minmax(390px,1fr) 26px}}
+}
+/* Product view. All of the photography is rendered from our own Blender models. */
+#exhibit{padding:0;margin:0;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#fafafa;color:#1d1d1f;border:none;border-radius:0;box-shadow:none;overflow:auto;font:14px/1.4 "Segoe UI","Microsoft YaHei UI",sans-serif;color-scheme:light;scrollbar-width:none;overscroll-behavior:contain}
+#exhibit::backdrop{background:#fafafa}
+#exhibit button{border:0;box-shadow:none;margin:0;background:transparent;color:inherit;border-radius:0;min-height:0;padding:0;font-size:12px;font-weight:400;letter-spacing:0;line-height:1.25}
+#exhibit button:hover{color:#0071e3}
+#exhibit button:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+.pGlobal{background:white;height:44px}
+.pLocal{position:sticky;top:0;z-index:4;background:#fffffff2;backdrop-filter:blur(16px)}
+#exhibit :is(.pLocal,.pGlobal)>div{box-sizing:border-box;width:min(980px,calc(100% - 44px));margin:auto;display:flex;height:100%;align-items:center;justify-content:space-between}
+#exhibit .pLocal>div{height:52px;border-bottom:1px solid #d6d6d6}
+.pLocal b{font-size:21px;letter-spacing:-.6px;font-weight:600}
+.pLocal nav{display:flex;align-items:center;gap:24px;height:100%}
+#exhibit .pLocal button{font-size:12px;height:100%;color:#4a4a4b}
+#exhibit .pLocal button[aria-current=true]{box-shadow:inset 0 -1px #19191c;color:#111}
+#exhibit .pLocal [data-open],#exhibit .productShot [data-lens]{border-radius:40px;background:#0071e3;color:#fff;height:24px;padding:4px 11px}
+#exhibit .pGlobal [data-open=close]{font-size:22px;font-weight:300}
+#exhibit .pGlobal .ix{width:16px;height:16px}
+#exhibit .pHero{position:relative;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;min-height:calc(100dvh - 96px);text-align:center;padding:clamp(20px,calc(50dvh - 378px),92px) 0 38px;background:#fafafa;scroll-margin-top:96px;overflow:hidden}
+#exhibit .pHero h2{font:700 clamp(40px,6.25vw,84px)/100px "Microsoft YaHei UI",sans-serif;letter-spacing:-3px;margin:0;color:#1d1d1f}
+#exhibit .productImg{position:relative;width:min(750px,83vw);aspect-ratio:750/369;margin:35.5px auto 26px}
+#exhibit .productImg img{position:absolute;top:50%;left:50%;width:113.067%;max-width:none;height:auto;transform:translate(-50%,-50%);pointer-events:none}
+#exhibit .pHero h3{color:inherit;font-size:32px;line-height:36px;letter-spacing:-.5px;font-weight:600;margin:0}
+#exhibit .pHero p{font-size:19px;line-height:23px;letter-spacing:-.3px;font-weight:500;margin:17px 0 0;color:inherit}
+#exhibit .moments{display:flex;gap:2px;background:#e7e7eb;border-radius:25px;padding:4px;margin:26px 0 0}
+#exhibit .moments button{color:#333;font-size:13px;padding:8px 14px;border-radius:20px;font-variant-numeric:tabular-nums}
+#exhibit .moments button[aria-pressed="true"]{background:#fff;color:#161617;box-shadow:0 1px 4px #0002}
+#exhibit .pHero small{margin-top:10px;font-size:12px;color:#626264}
+#exhibit .productShot{position:relative;isolation:isolate;min-height:clamp(600px,64vw,calc(100dvh - 52px));display:grid;align-items:center;background:#080e18;color:white;scroll-margin-top:52px;overflow:hidden}
+#exhibit .productShot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#exhibit .productShot:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#03060bee,#040910aa 37%,transparent 68%)}
+#exhibit .productShot>div{margin:auto;width:min(980px,calc(100% - 64px))}
+#exhibit .productShot h2{color:white;font:650 clamp(35px,4.2vw,65px)/1.15 "Microsoft YaHei UI",sans-serif;margin:14px 0 20px;letter-spacing:-2px}
+#exhibit .productShot p{color:#eee;font-size:18px;line-height:1.6;max-width:420px}
+#exhibit .productShot b{font-size:19px}
+#exhibit .productShot [data-lens]{height:auto;font-size:16px;padding:11px 23px;margin-top:15px}
+@media(max-width:800px){
+ #exhibit .pGlobal button:nth-child(n+4):nth-child(-n+8){display:none}
+ #exhibit .pHero h2{font-size:54px;line-height:1.25;letter-spacing:-2px}
+ #exhibit .pHero{min-height:0;padding:55px 16px 64px}
+ #exhibit .pHero h3{font-size:22px;line-height:1.3}
+ #exhibit .pHero p{font-size:14px;line-height:1.6;margin-top:10px}
+ .pLocal nav{gap:12px}
+ .pLocal b{font-size:17px}
+ #exhibit .productShot{min-height:740px;align-items:end;padding:0 0 55px}
+ #exhibit .productShot img{height:62%;object-position:69% center}
+ #exhibit .productShot:before{background:linear-gradient(0deg,#080e18 38%,transparent 72%)}
+ #exhibit .productShot p{font-size:15px}
+}
+@media(max-width:590px){#exhibit .pLocal [data-stop]{display:none}#exhibit .moments button{font-size:12px;padding:8px 10px}}
+
+/* Recorded reference states only, independent of the open user file. */
+#exhibit .verifyScene{width:min(980px,calc(100% - 48px));margin:auto;scroll-margin-top:52px;padding:72px 0 84px}
+#exhibit .verifyScene small{color:#626267;font-size:14px}
+#exhibit .pIntro,#exhibit .pInfo{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+#exhibit .pIntro h2{color:#1d1d1f;font-size:clamp(25px,3vw,42px);line-height:1.18;margin:12px 0 0;letter-spacing:-1px}
+#exhibit .pIntro p{max-width:430px;font-size:17px;color:#545458;margin:0;line-height:1.6}
+#exhibit .pCompare{display:grid;grid-template-columns:34% 1fr;gap:14px;margin:36px auto 26px}
+#exhibit .pCompare figure{margin:0;background:white;overflow:hidden;border-radius:18px;display:flex;flex-direction:column;justify-content:space-between}
+#exhibit .pCompare img{display:block;width:100%;height:clamp(230px,40vw,410px);object-fit:contain}
+#exhibit .pCompare figure:first-child img{object-fit:cover;object-position:center 44%}
+#exhibit .pCompare figcaption{display:flex;justify-content:space-between;color:#222;font-weight:600;font-size:16px;padding:15px 22px;gap:4px;flex-wrap:wrap}
+#exhibit .pCompare output{font-variant-numeric:tabular-nums;color:#0066c9}
+#exhibit .pProof{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#exhibit .pProof button{padding:14px 4px;border-radius:8px;font-size:16px;color:#1d1d1f;background:#e8e8ed;font-weight:500}
+#exhibit .pProof [aria-pressed=true],#exhibit #fromProof{color:#fff;background:#0071e3}
+#exhibit #fromProof{font-size:15px;border-radius:26px;padding:10px 20px}
+#exhibit .pInfo{margin:24px 0}
+#exhibit .pInfo p{color:#1d1d1f;font-size:17px;margin:0}
+html body:has(#studio) .top #menu,html body:has(#inventory:not([hidden])) .top #menu{display:none!important}
+html #ixRail #miniGuide{display:none}
+@media(max-width:768px){
+ html #ixRail #miniGuide{display:flex}
+ #exhibit .pProof{grid-template-columns:1fr 1fr}
+ #exhibit .pCompare{grid-template-columns:38% 1fr;gap:6px}
+ #exhibit .pCompare figure{border-radius:9px}
+ #exhibit .pCompare figure:last-child img{object-fit:cover}
+ #exhibit .pCompare figcaption{font-size:13px;padding:12px 7px}
+ #exhibit .verifyScene{width:calc(100% - 34px);padding:48px 0}
+ #exhibit .pIntro p,#exhibit .pInfo p{font-size:15px}
+}
+
+html #studio .drawing .studioBay{color:#cad3e1}
+@media(min-width:801px){
+ #exhibit #breakerPlate img{left:15%;width:100%;object-position:center}
+ #exhibit #breakerPlate:before{background:linear-gradient(90deg,#080e18 15%,#070b13c9 36%,transparent 61%)}
+}
+@media(max-width:800px){
+ #exhibit #breakerPlate img{object-position:center}
+}
+
+/* Step through independently timestamped sources in the same cabinet and scope. */
+html #studio .tourControl{display:flex;gap:5px;margin:13px 3px 0}
+html #studio .tourControl button{flex:1;border-radius:5px;border:1px solid var(--ix-hair,#627081);height:34px;font-size:13px;padding:3px;white-space:nowrap;color:var(--ix-text)}
+html #studio .tourControl .followChain{flex:1.55;font-weight:600;background:#69eed6;color:#072e36;border-color:transparent}
+html #studio .tourControl .followChain[aria-pressed=true]{background:#f6c18b}
+html #studio .shotCaption{border-left:2px solid #489988;font-size:13px;font-variant-numeric:tabular-nums;padding:4px 0 4px 8px;margin:5px 0;color:var(--ix-text);line-height:1.55;overflow-wrap:anywhere}
+html #studio .splitter .tracePath[aria-pressed=true]{color:#0d1c22;background:#62e8d4}
+html body #exports button.contestExport{display:block;min-width:100%;font-size:14px;color:var(--ix-text);margin-top:4px;border:1px solid var(--ix-hair);border-radius:5px;padding:8px}
+@media(max-width:620px){html #studio .splitter:has(.tracePath:not([hidden])){gap:4px;max-width:98%;padding-inline:3px}html #studio .splitter .tracePath{font-size:12px;padding-inline:4px}html #studio .splitter input[type=range]{width:64px}}

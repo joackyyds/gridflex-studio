@@ -1,0 +1,294 @@
+/* Recording overview. The detailed scopes keep their own day/night palette. */
+body.loadingDesk:not(.onDeck) {background:#f6f7f8}
+body.loadingDesk:not(.onDeck)>:is(.top,.shell,footer,#ixRail) {visibility:hidden}
+body.loadingDesk #busy {inset:0;background:#f6f7f8;color:#16312d}
+body.onDeck>:is(.top,.shell,footer,#ixRail,#inventory) {display:none!important}
+body.onDeck :is(#busy,#drag) {inset:0;z-index:15}
+body.onDeck #notice {z-index:16}
+#launch {
+ --ink:#151d22; --txt:#29353d; --sub:#627079; --line:#e2e7ea; --accent:#006e60; --head:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+ --max:1344px; --gutter:clamp(28px,5.5vw,124px); --bar:70px;
+ color-scheme:light; scrollbar-color:#c4cccf transparent;
+ position:fixed; inset:0; z-index:10; overflow:auto; background:#fff; color:var(--ink);
+ font:400 15px/1.55 var(--head); font-variant-numeric:tabular-nums; text-align:left; letter-spacing:0
+}
+#launch *{box-sizing:border-box}
+#launch :where(h2,h3,b,em,strong){font-family:inherit;color:inherit;font-style:normal}
+#launch button {
+ display:inline-flex; flex:none;align-items:center;justify-content:center;gap:8px; padding:0;min-height:0;
+ color:inherit;background:none;box-shadow:none; border:0;border-radius:0; line-height:1.45;
+ font-size:inherit; font-weight:500; white-space:nowrap; cursor:pointer; transition:color .16s, background .16s
+}
+#launch button:hover {color:var(--accent)}
+#launch button:disabled {opacity:.34;cursor:default}
+#launch button:focus-visible,#launch input:focus-visible,#launch select:focus-visible {outline:2px solid #078974;outline-offset:2px}
+#launch button svg,#launch label svg {width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#launch .lh-limit {width:min(var(--max),100% - var(--gutter)*2);margin-inline:auto}
+#launch .lh-bar {position:sticky;top:0;background:#fff;z-index:5;box-shadow:0 1px 0 #e7ebed}
+#launch .lh-bar .lh-limit,#launch .lh-tools,#launch nav,#launch .lh-actions,#launch .lh-kicker,#launch .lh-pager,#launch .lh-row,#launch #lhPhases,#launch #lhGroups{display:flex;align-items:center}
+#launch .lh-bar .lh-limit {height:var(--bar);gap:clamp(28px,5vw,78px)}
+#launch #filmStart {gap:5px;color:#111b22;font:600 21px/1 "Segoe UI",var(--head);letter-spacing:-.5px}
+#launch #filmStart b {font-size:22px;font-weight:720;letter-spacing:-.04em}
+#launch #filmStart svg {color:#007c67;width:33px;height:33px;stroke:none;margin-right:4px}
+#launch nav {height:100%;gap:clamp(16px,2.4vw,38px)}
+#launch nav button {height:100%;position:relative;color:#556068}
+#launch nav button[aria-current="page"],#launch nav button:hover {color:#102127;font-weight:600}
+#launch nav button[aria-current="page"]::after{content:"";position:absolute;bottom:0;left:0;right:0;background:var(--accent);height:3px}
+#launch .lh-tools {margin-left:auto;gap:10px;font-size:14px}
+#launch .lh-tools button {border:1px solid #d2dade;border-radius:7px;padding-inline:14px;height:36px;box-shadow:0 1px 2px #101f2908}
+#launch .lh-tools button:hover {background:#f2f6f6}
+#launch .lh-tools #lhFolder {background:#17242b;color:white;border-color:#17242b}
+#launch .lh-tools #lhFolder:hover{background:#324851}
+#launch .lh-offline {color:#57646d;display:flex;align-items:center;gap:8px;font-size:13px;margin-right:14px}
+#launch .lh-offline::before {content:"";height:7px;width:7px;border-radius:50%;background:#078671}
+#launch .lh-feature {width:min(var(--max),100% - var(--gutter)*2);margin:clamp(20px,2.1vw,34px) auto 0;
+ border-radius:16px;overflow:hidden;position:relative;background:linear-gradient(112deg,#f3f6f7 8%,#eaf0f1 45%,#d8e1e4 73%,#adbfc6)}
+#launch .lh-feature>.lh-limit{width:100%;display:flex;align-items:center;min-height:clamp(308px,25vw,378px)}
+#launch .lh-copy {width:46%;z-index:1;position:relative;padding:clamp(32px,3vw,54px) 0 clamp(24px,2.2vw,40px) clamp(34px,4vw,68px)}
+#launch .lh-kicker {color:#50616a;font-weight:500;gap:13px;font-size:14px}
+#launch #lhSource {color:#006f60;font-weight:650}
+#launch #lhBay {letter-spacing:.055em;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#launch .lh-kicker i {width:1px;height:13px;background:#b4c2c5;transform:skew(-18deg)}
+#launch #lhTitle {font-size:clamp(38px,3.7vw,59px);line-height:1.24;letter-spacing:-.035em;font-weight:700;color:#121e24;outline:0;margin:13px 0 12px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#launch #lhSummary {color:#44535b;font-size:clamp(16px,1.21vw,19px);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#launch #lhSummary strong {font-weight:640;color:#142b34}
+#launch .lh-actions {gap:14px;margin:clamp(23px,2.2vw,38px) 0 clamp(26px,2.9vw,48px)}
+#launch .lh-actions button {height:44px;border-radius:8px;gap:10px;padding-inline:21px;font-weight:600}
+#launch #lhOpen {background:#006f60;color:white;box-shadow:0 2px 3px #173e3412}
+#launch #lhOpen:hover {background:#00594c}
+#launch #lhCheck {border:1px solid #bbc7ca;background:#ffffff50;color:#28383e}
+#launch #lhCheck:hover{background:white}
+#launch .lh-pager {gap:11px;color:#63717c;font-size:14px;font-weight:500}
+#launch .lh-pager button {width:29px;height:29px; border:1px solid #c0cacf;border-radius:50%;color:#132a34}
+#launch .lh-pager button:enabled:hover {background:white}
+#launch .lh-pager button svg {width:16px;height:16px}
+#launch .lh-pager i {width:1px;height:12px;background:#a8b4ba;transform:skew(-19deg)}
+#launch #lhCurrent {color:#11272c;font-weight:650}
+#launch #lhPlate {position:absolute;right:0;top:0;bottom:0;width:56%;display:block;overflow:hidden}
+#launch :is(#lhPhoto,#lhClosed) {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;filter:drop-shadow(-11px 17px 17px #14243229)}
+#launch #lhPlate.lh-still #lhPhoto {object-position:right center;mask-image:linear-gradient(to right,transparent,#000 42%);filter:none}
+#launch #lhCaption {position:absolute;bottom:20px;right:22px;display:flex;align-items:center;gap:9px;background:#121d24d9;color:#fff;padding:6px 12px;border-radius:6px;font-size:12px;backdrop-filter:blur(9px)}
+#launch #lhCaption svg {width:15px;height:15px;transform:rotate(-45deg)}
+#launch .lh-review {display:grid;grid-template-columns:minmax(0,1fr) minmax(274px,25%);margin:clamp(28px,2.55vw,40px) 0 0;padding-bottom:clamp(26px,2.2vw,37px);border-bottom:1px solid var(--line)}
+#launch .lh-row {gap:24px;min-height:34px}
+#launch h3 {font-size:20px;font-weight:650;line-height:1.45;letter-spacing:-.02em;white-space:nowrap}
+#launch .lh-trace {padding-right:clamp(20px,2.3vw,40px);min-width:0}
+#launch #lhPhases {gap:16px}
+#launch #lhPhases button {gap:6px;color:#415059;font-size:13px;min-height:28px}
+#launch #lhPhases i {height:2.5px;width:15px;border-radius:2px;background:#00816f}
+#launch #lhPhases :nth-child(2) i {background:#df742e}
+#launch #lhPhases :nth-child(3) i {background:#476ada}
+#launch #lhPhases [aria-pressed=false]{opacity:.42;text-decoration:line-through}
+#launch #lhAnalysis {margin-left:auto;color:var(--accent);font-size:14px}
+#launch #lhAnalysis svg {width:16px}
+#launch #lhScope {margin-top:12px;position:relative;height:clamp(153px,12.2vw,208px)}
+#launch #lhPlot{width:100%;height:100%;cursor:crosshair;display:block;touch-action:pan-y}
+#launch #lhTip {position:absolute;right:8px;top:12px;font:500 13px/1.5 "Segoe UI",sans-serif;color:white;background:#17262cf2;padding:7px 12px;white-space:pre-wrap;border-radius:5px;pointer-events:none;max-width:95%}
+#launch #lhTip.tipLeft{right:auto;left:8px}
+#launch #lhMissing{display:grid;place-content:center;height:100%;background:#f6f8f9;color:var(--sub)}
+#launch .lh-events {border-left:1px solid var(--line);padding-left:clamp(24px,2.65vw,40px)}
+#launch select,#launch input {font:inherit;background:white;color:#28353e;box-shadow:none;border:1px solid #d9e1e5;border-radius:6px;outline-offset:2px}
+#launch #lhWindow {margin-left:auto;padding:4px 7px;font-size:13px;width:auto;min-height:31px}
+#launch #lhTimes {display:grid;align-content:start;margin-top:10px;color:#54626b}
+#launch .lh-point {height:clamp(38px,3vw,52px);width:100%;position:relative;justify-content:flex-start;gap:14px;border-radius:5px;font-size:14px}
+#launch .lh-point i {width:9px;height:9px;border-radius:50%;border:2px solid #91a5b0;background:white}
+#launch .lh-point:not(:last-child)::after {content:"";position:absolute;left:4px;width:1px;top:calc(50% + 6px);height:calc(100% - 12px);background:#d5dde0}
+#launch .lh-point.trip i{border-color:#00816f;background:#00816f}
+#launch .lh-point.open i{border-color:#d7722c;background:#d7722c}
+#launch .lh-point b {margin-left:auto;font:600 16px/1.3 "Segoe UI",Arial;color:#16252c}
+#launch .lh-point em {display:inline-block;font:400 13px/1.3 "Segoe UI",Arial;color:#61717a;margin-left:5px}
+#launch .lh-point:hover b,#launch .lh-point:hover em{color:inherit}
+#launch .lh-library {padding:24px 0 48px;scroll-margin-top:var(--bar)}
+#launch #lhTotal {color:var(--sub);font:500 16px/1.5 "Segoe UI",Arial;margin-left:3px}
+#launch #lhGroups {gap:6px;font-size:14px}
+#launch #lhGroups button {color:#58646c;min-height:30px;padding:3px 12px;border-radius:6px}
+#launch #lhGroups [aria-pressed=true]{color:#006550;background:#e7f4f0;font-weight:600}
+#launch .lh-library label {margin-left:auto;position:relative}
+#launch .lh-library label svg{position:absolute;top:9px;left:11px;color:#74828c;width:17px}
+#launch #lhFind{width:clamp(202px,18vw,320px);font-size:14px;padding:6px 10px 6px 37px;height:36px}
+#launch #lhFind::placeholder{color:#697880}
+#launch .lh-library .lh-row{margin-bottom:18px}
+#launch .lh-library .lh-columns {display:grid;grid-template-columns:2fr 1fr 1.2fr 1fr 20px;gap:15px;text-align:left;padding:0 18px;width:100%;min-height:52px;border-bottom:1px solid #e8edef;font-size:14px;align-items:center}
+#launch .lh-columns span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#launch .lh-library div.lh-columns {font-size:13px;min-height:38px;background:#f5f7f8;color:#51606a;border:0;border-radius:6px}
+#launch #lhResults {color:#425159}
+#launch #lhResults button:hover {background:#f0f7f5}
+#launch #lhResults .lh-columns span:first-child {font-weight:600;color:#1e2d36}
+#launch #lhResults .lh-columns svg {color:#82929a}
+#launch #lhResults span svg {vertical-align:middle;margin-right:12px}
+#launch #lhResults span i {display:inline-block;background:#c28016;height:7px;width:7px;border-radius:50%;margin-right:8px;vertical-align:2px}
+#launch #lhResults [data-match=consistent] i {background:#00816f}
+#launch #lhResults [data-match=conflict] i {background:#bf3b36}
+
+#launch #lhTitle {padding-bottom:.05em}
+#launch .lh-amp {display:inline-block;color:#667681;font-weight:400;font-size:13px;margin-left:8px;letter-spacing:0;vertical-align:2px}
+#launch .lh-pager button {border-color:#9eafb3}
+#launch #lhCaption {font-weight:450}
+#launch .lh-offline {letter-spacing:.015em}
+#launch #lhTitle[data-long] {white-space:normal;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:clamp(23px,2vw,32px)}
+#launch #lhPlate.lh-still {background:none}
+#launch #lhPlate.lh-still #lhPhoto {filter:none}
+#launch .lh-point {padding-inline:1px 5px}
+#launch .lh-point:not(:last-child)::after{left:5px}
+#launch .lh-point:enabled:hover{background:#f4f8f7}
+#launch .lh-point b {font-variant-numeric:tabular-nums}
+#launch .lh-bar .lh-limit, #launch .lh-tools{flex-shrink:0}
+#launch #lhPhases button[aria-pressed=false]:hover {opacity:1}
+#launch #lhScope canvas:focus-visible {outline:2px solid #00816f;outline-offset:5px}
+#launch #lhResults [aria-current=true] span:first-child svg{color:var(--accent)}
+#launch .lh-library:focus-within #lhGroups {scroll-margin-top:var(--bar)}
+html[data-theme] body:not(.inFocus) header.top #studioIntro::before {content:"";display:block;width:7px;height:7px;border-left:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);margin-inline:2px 3px}
+@media(min-width:1001px) and (max-height:810px) {
+ #launch {--bar:62px}
+ #launch .lh-feature {margin-top:21px}
+ #launch .lh-feature>.lh-limit {min-height:296px}
+ #launch .lh-copy {padding-block:28px 23px}
+ #launch #lhTitle {font-size:46px;margin-block:10px}
+ #launch .lh-actions {margin-block:20px 26px}
+ #launch .lh-actions button{height:40px}
+ #launch .lh-review {margin-top:23px;padding-bottom:20px}
+ #launch #lhScope {height:150px;margin-top:6px}
+ #launch .lh-point {height:37px}
+ #launch .lh-library{padding-top:18px}
+}
+@media(max-width:1150px) {
+ #launch {--gutter:3.6vw}
+ #launch .lh-bar .lh-limit {gap:4vw}
+ #launch .lh-offline {display:none}
+ #launch .lh-row {gap:15px}
+ #launch #lhPhases {gap:10px}
+ #launch .lh-actions button {padding-inline:17px}
+ #launch .lh-feature>.lh-limit{min-height:292px}
+ #launch .lh-copy {padding-left:32px;width:48%}
+ #launch #lhPlate {width:51%}
+ #launch :is(#lhPhoto,#lhClosed) {object-position:left center}
+ #launch .lh-kicker {font-size:13px}
+ #launch #lhSummary{font-size:15px}
+}
+@media(max-width:960px){
+ #launch {--bar:62px;font-size:14px}
+ #launch .lh-tools button {padding-inline:10px}
+ #launch .lh-tools {gap:7px}
+ #launch .lh-bar .lh-limit {gap:26px}
+ #launch #filmStart,#launch #filmStart b {font-size:18px}
+ #launch #filmStart svg{width:27px;margin-right:1px}
+ #launch .lh-bar nav {gap:17px}
+ #launch .lh-bar nav button{font-size:14px}
+ #launch .lh-feature>.lh-limit {min-height:268px}
+ #launch .lh-copy {padding:26px 0 21px 24px}
+ #launch #lhTitle{font-size:36px}
+ #launch .lh-actions {margin-block:20px 23px;gap:10px}
+ #launch .lh-actions button{height:39px;padding-inline:14px}
+ #launch .lh-trace {padding-inline-end:15px}
+ #launch .lh-row {gap:13px}
+ #launch .lh-review {grid-template-columns:minmax(0,1fr) 233px}
+ #launch .lh-events {padding-inline-start:18px}
+ #launch #lhAnalysis {font-size:13px;gap:4px}
+ #launch .lh-point {gap:7px}
+ #launch h3 {font-size:18px}
+ #launch #lhPhases i {width:11px}
+ #launch #lhTip{font-size:12px}
+}
+@media(max-width:800px){
+ #launch {--gutter:20px;--bar:96px}
+ #launch .lh-bar .lh-limit {display:grid;grid-template-columns:1fr auto;gap:0 10px;grid-template-rows:55px 41px}
+ #launch .lh-bar nav {grid-column:1/-1;grid-row:2;gap:clamp(16px,5.2vw,35px)}
+ #launch .lh-tools button {height:32px;font-size:13px;gap:5px}
+ #launch .lh-tools button svg {width:16px}
+ #launch .lh-bar nav button {font-size:14px}
+ #launch .lh-feature {margin-top:15px}
+ #launch .lh-actions button{padding-inline:12px;gap:7px}
+ #launch #lhSummary {font-size:14px}
+ #launch .lh-copy {width:52%;padding-inline-start:20px}
+ #launch #lhPlate {width:47%}
+ #launch .lh-review{display:block;margin-top:21px;padding-bottom:12px}
+ #launch .lh-trace {padding:0}
+ #launch .lh-events {margin-top:20px;padding:18px 0 0;border-left:none;border-top:1px solid var(--line)}
+ #launch #lhTimes {grid-template-columns:1fr 1fr;gap:0 20px}
+ #launch .lh-point:not(:last-child)::after{display:none}
+ #launch .lh-library .lh-row {flex-wrap:wrap}
+ #launch #lhGroups {gap:3px}
+ #launch #lhGroups button {padding-inline:8px}
+ #launch .lh-library .lh-columns {padding-inline:10px}
+ #launch :is(#lhPhoto,#lhClosed) {object-position:38% center;mask-image:linear-gradient(90deg,transparent,#000 19%)}
+ html[data-theme] body:not(.inFocus) header.top #studioIntro::before {display:none}
+}
+@media(max-width:630px){
+ #launch{--gutter:16px}
+ #launch .lh-feature{background:linear-gradient(165deg,#dfe9eb,#f1f5f6 65%);border-radius:12px}
+ #launch .lh-feature>.lh-limit{flex-direction:column-reverse}
+ #launch .lh-copy{width:100%;padding:19px 21px 22px}
+ #launch #lhPlate {position:relative;width:100%;height:clamp(164px,44vw,224px);background:linear-gradient(110deg,#bfcdd2,#84949b)}
+ #launch :is(#lhPhoto,#lhClosed) {object-position:55% 45%;mask-image:none}
+ #launch #lhPlate.lh-still #lhPhoto{mask-image:none;object-position:right}
+ #launch #lhCaption {right:10px;bottom:9px;font-size:11px;gap:4px;padding:5px 8px}
+ #launch .lh-pager {position:absolute;top:16px;right:17px;gap:7px;font-size:12px}
+ #launch .lh-kicker {gap:9px;max-width:calc(100% - 115px);font-size:12px;min-height:24px;white-space:nowrap}
+ #launch #lhBay {font-size:13px}
+ #launch #lhTitle {font-size:32px;margin-block:14px 5px}
+ #launch .lh-actions {margin-block:16px 0}
+ #launch .lh-actions button {height:40px;flex:1}
+ #launch .lh-library label {order:1}
+ #launch #lhFind {width:44vw}
+ #launch #lhGroups {order:2;width:100%}
+ #launch .lh-library .lh-columns {grid-template-columns:1.5fr .8fr 1fr;gap:6px;font-size:13px}
+ #launch .lh-library .lh-columns>:is(:nth-child(3),:nth-child(5)),#launch #lhResults span svg{display:none}
+ #launch .lh-library .lh-row {margin-bottom:10px;gap:10px}
+ #launch #lhScope {height:130px;margin-top:4px}
+ #launch #lhTimes {display:block;margin-top:5px}
+ #launch .lh-point {gap:12px}
+ #launch .lh-point:not(:last-child)::after{display:block}
+ #launch .lh-amp{margin-left:4px;font-size:12px;vertical-align:1px}
+}
+@media(max-width:480px){
+ #launch .lh-bar nav {gap:0;justify-content:space-between}
+ #launch .lh-bar .lh-limit {gap:0}
+ #launch .lh-tools button{padding-inline:8px}
+ #launch #filmStart {gap:3px}
+ #launch #filmStart svg{width:24px}
+ #launch #lhAnalysis svg{display:none}
+ #launch .lh-row {gap:10px}
+ #launch #lhPhases button {gap:3px;font-size:12px}
+ #launch #lhPhases {gap:8px}
+ #launch .lh-trace .lh-row {flex-wrap:wrap;row-gap:0}
+ #launch .lh-events{margin-top:10px}
+ #launch .lh-review {margin-top:14px}
+ #launch .lh-amp{display:none}
+}
+@media(max-width:380px){
+ #launch {--gutter:12px}
+ #launch .lh-tools button svg{display:none}
+ #launch .lh-copy{padding-inline:15px}
+ #launch #lhPhases button {font-size:11px}
+ #launch h3{font-size:16px}
+ #launch .lh-actions button{padding-inline:6px}
+ #launch #lhAnalysis {font-size:12px}
+ #launch #lhSummary {font-size:13px}
+ #launch #lhPhases{gap:5px}
+ #launch .lh-row{gap:8px}
+}
+
+html #ixRail #miniHome {display:none}
+@media(max-width:600px){html #ixRail #miniHome{display:flex}}
+#launch #lhPlate.lh-still:not(.lh-ct) #lhPhoto{height:200%;top:-27%;object-fit:contain;object-position:center;mask-image:none;filter:drop-shadow(-9px 12px 14px #28374026)}
+#launch #lhPlate.lh-still.lh-ct #lhPhoto{mask-image:linear-gradient(90deg,transparent,#000 40%)}
+#launch #lhPlate:hover #lhCaption{background:#11252b}
+#launch #lhCaption {font-variant-numeric:tabular-nums}
+#launch #lhScope canvas:focus-visible{outline-offset:1px}
+@media(max-width:480px){
+ #launch .lh-amp {display:inline;font-size:11px}
+ #launch .lh-row{column-gap:8px}
+}
+@media(max-width:360px){
+ #launch #lhAnalysis {font-size:0}
+ #launch #lhAnalysis svg {display:block;width:20px}
+}
+
+@media(max-width:480px){
+ #launch .lh-pager {right:13px;gap:5px}
+ #launch .lh-kicker {max-width:calc(100% - 110px);gap:6px}
+ #launch #lhBay {letter-spacing:0;font-size:12px}
+ #launch #lhResults span svg {display:none}
+ #launch .lh-library .lh-columns {grid-template-columns:1.6fr .8fr 1fr;gap:4px;padding-inline:6px}
+ #launch .lh-library .lh-columns span:first-child {display:block;white-space:normal;overflow-wrap:anywhere}
+}

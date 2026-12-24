@@ -1,0 +1,42 @@
+/* Studio v5 opening. Preserve the full film on narrow or wide displays. */
+#studioFilm{
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  padding:0;margin:0;background:#040b12;overflow:hidden;color:white;border-radius:0
+}
+#studioFilm::backdrop{background:#040b12}
+#studioFilm video{width:100%;height:100%;object-fit:contain;display:block}
+#studioFilm .film-actions{
+  position:absolute;right:5%;top:max(4%,env(safe-area-inset-top));display:flex;gap:10px
+}
+#studioFilm button{
+  background:#081522ce;color:#f8fbff;border:1px solid #ffffff50;
+  border-radius:28px;padding:9px 16px;min-height:44px
+}
+#studioFilm button[hidden]{display:none}
+#studioFilm button:hover{border-color:var(--mint)}
+#studioFilm button:focus-visible{outline:2px solid var(--mint)}
+#studioFilm kbd{font:12px var(--mono);color:#c7dce9}
+#studioFilm .film-title{
+  position:absolute;inset:auto 0 0;padding:9vh 5% max(4vh,env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,#010710f7);color:#e3edf4;letter-spacing:.065em;
+  font-size:clamp(13px,1vw,18px)
+}
+#studioFilm b{
+  display:block;color:#fff;font:600 clamp(32px,3.2vw,56px)/1.4 var(--head);margin-bottom:.24em
+}
+#studioFilm b span{font-size:.55em;letter-spacing:0;font-weight:400}
+#studioFilm [role=status]:not(:empty){margin-top:6px;color:var(--mint)}
+#studioFilm progress{
+  display:block;width:100%;height:3px;margin-top:3vh;background:#ffffff35;
+  border:none;appearance:none;accent-color:var(--mint)
+}
+#studioFilm progress::-webkit-progress-bar{background:transparent}
+#studioFilm progress::-webkit-progress-value{background:var(--mint)}
+@media(max-aspect-ratio:1/1){
+  #studioFilm .film-title{padding-top:0;background:none;bottom:clamp(0px,calc(50vh - 28vw - 140px),8vh)}
+}
+@media(max-height:480px){
+  #studioFilm b{font-size:24px}
+  #studioFilm .film-title{padding-top:3vh;bottom:0;font-size:12px}
+  #studioFilm progress{margin-top:2vh}
+}

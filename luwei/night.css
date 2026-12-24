@@ -1,0 +1,97 @@
+/* Keep the original logotype compact on both themes. */
+.top #studioIntro{padding:0;border:0;background:none}
+
+html[data-theme="night"]{
+ color-scheme:dark;
+ --back:#05070b;--panel:#0b111b;--raised:#111c2b;--hover:#172a3a;--line:#233345;
+ --ink:#edf4fa;--txt:#cbd9e5;--sub:#99b0c4;--green:#58ded0;--sea:#0b1b29;
+ --cyan:#00e5ff;--active:#0b2a36;--ok:#00d26a;--pending:#f59e0b;--danger:#ff3b5c;
+ --ok-panel:#092921;--pending-panel:#302316;--edge:inset 0 1px 0 #ffffff06;
+ scrollbar-color:#3b5067 var(--panel);
+ & :focus-visible{outline-color:var(--cyan)}
+ & ::selection{color:#fff;background:#075c78}
+ button:hover,a:hover{background:var(--hover);border-color:#42627b}
+ input,textarea,select,option,.search input{color:var(--ink);border-color:#374c61;background:#080e18}
+ input::placeholder,textarea::placeholder{color:#93a4b6}
+ input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+
+ /* Console, navigation, case selection */
+ .top,#catalog,body>footer,.surface,dialog#settings,#exports{background:var(--panel)}
+ .top{box-shadow:inset 0 -1px 0 var(--line)}
+ .brand svg{background:var(--cyan);color:#041a24}
+ .top h1,#cases,#cases button,#tabs,td,th,dl>div,.checkRows button{border-color:var(--line)}
+ .offline{color:var(--txt)}
+ .offline i{background:var(--ok);box-shadow:0 0 0 4px #00d26a21}
+ .top button{border-color:#33485f}
+ .top button:hover{background:var(--hover)}
+ .top .primary{background:var(--cyan);color:#021f27;border-color:var(--cyan)}
+ .top .primary:hover{background:#86f2ff}
+ .importGroup button+button,#cabinet{color:#93f2fa;border-color:#235361;background:var(--active)}
+ .sources,.views{background:var(--back)}
+ .sources [aria-pressed=true],.checkScope [aria-pressed=true]{background:var(--hover);color:var(--cyan);box-shadow:var(--edge)}
+ #cases small,#cases .counter,#tabs button,#shiftBars button{color:var(--sub)}
+ #cases button[aria-current=true]{background:var(--active);box-shadow:inset 3px 0 var(--cyan)}
+ #tabs button[aria-pressed=true],#tabs button:hover{border-color:var(--cyan);color:var(--cyan)}
+ #drop{background:var(--raised);border-color:#405870}
+ #drop svg,.recap button.text{color:var(--green)}
+ #filters [aria-pressed=true],#shiftBars button[aria-pressed=true],.flow button[aria-current=true],
+ #diffZoom[aria-pressed=true],.checkRows button[aria-current=true],#orderRanges button[aria-pressed=true]{
+   color:var(--cyan);background:var(--active)
+ }
+ #shiftBars svg{fill:#5f829f;border-color:#435b70}
+ #shiftBars button:hover svg,#shiftBars button[aria-pressed=true] svg{fill:var(--cyan)}
+ .surface,.plot{box-shadow:var(--edge)}
+ .plot{border-color:#284053}
+ .ok{--fg:#62eda9;--bg:var(--ok-panel);--br:#196447}
+ .warn{--fg:#ffc266;--bg:var(--pending-panel);--br:#745020}
+ .bad{--fg:#ff899c;--bg:#361822;--br:#823548}
+ .info{--fg:#9fc8ff;--bg:#102540;--br:#31537a}
+ .ok .dot,.ok.badge i{background:var(--ok)}
+ .warn .dot,.warn.badge i{background:var(--pending)}
+ .bad .dot,.bad.badge i{background:var(--danger)}
+ th,pre,.contactFacts,.mappingNote span,.pairDelta,.checkAction,.unitBase,.diffRule,#diffFrames:not([hidden]){background:var(--raised)}
+ tbody tr:hover,button.text:hover,#locatePair:hover{background:var(--hover)}
+ .flow button::before,.contactWindows li{border-color:#375069}
+ .flow button::after,.contactWindows li::before{border-color:var(--panel);box-shadow:0 0 0 3px var(--panel)}
+ .contactBand [fill="#e3eaee"]{fill:#334962}
+ .contactBand [fill="#143951"]{fill:#060e1a}
+
+ /* Protection evidence, CT reconstruction and threshold studies */
+ .mappingNote span:first-child,.unitFlow span:last-child,.ctPair tbody td:last-child,.ctPair thead th:last-child,
+ .revisit.before :is(th,td):nth-child(2),.revisit.after :is(th,td):nth-child(3),#diffValues p{
+   color:var(--mint);background:var(--ok-panel)
+ }
+ .unitBase{color:var(--txt)}
+ .unitBase b{color:var(--ink)}
+ .unitFlow span:last-child strong,#stageFields small,.trialKey span:first-child,.trial .held,.diffPanel .held{color:var(--mint)}
+ #caseChecks,#locatePair,#trialMid{background:var(--active);border-color:#245564}
+ .views [aria-pressed=true],.checkSteps [aria-pressed=true],.checkLinks [data-proof],#toTrial,.apply{
+   background:var(--green);border-color:var(--green);color:#041b23
+ }
+ .checkSteps b,.checkSteps [aria-pressed=true] b{border-color:#557e87}
+ .checkLinks [data-proof]:hover,#toTrial:hover,.apply:hover{background:#a1f0df;color:#061925}
+ .revisit p.alert,.revisit .shift,.witness h3,.trialKey span:nth-child(2),.trial .didTrip,.diffPanel .didTrip{color:var(--amber)}
+ .witness button,.contactProof>p:not(.muted),.traceReview .traceHit,.traceFields,#diffValues p.different{
+   color:var(--amber);background:var(--pending-panel);border-color:#87591c
+ }
+ .witness button:hover{background:#4c3319}
+ .contactBand .bad,#trialError,#diffError,#problem{color:#ff95a4}
+ .trialField input[aria-invalid=true]{border-color:var(--danger)}
+ .trial,.diffPanel{--violet:#c7abff}
+ :is(#trialChart,#diffChart){
+   [stroke="#d9e5eb"],[stroke="#deeaee"]{stroke:var(--line)}
+   [stroke="#006e60"]{stroke:var(--mint)}
+   [stroke="#b65409"]{stroke:var(--amber)}
+   [stroke="#6d4d9d"]{stroke:var(--violet)}
+   [fill="#6d4d9d"]{fill:var(--violet)}
+   [fill="#b65409"]{fill:var(--amber)}
+ }
+
+ /* Keep the film and 3D cabinet's own palettes. */
+ #settings .three{align-items:end}
+ #settings,#exports{color:var(--ink);box-shadow:0 20px 72px #0009,var(--edge)}
+ #settings::backdrop,body.open #shade{background:#01050bd4;backdrop-filter:blur(18px)}
+ #busy,#drag{background:#080e18ed;color:var(--ink)}
+ #busy svg{color:var(--cyan)}
+ #drag{border-color:var(--cyan)}
+}

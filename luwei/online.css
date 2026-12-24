@@ -1,0 +1,7 @@
+
+#openPair,#openBatch,.importGroup,#adjust,#lhSettings,#lhFile,#lhFolder,#drop,#local,#editUnits,[data-edit],.wk-import,[data-job="settings"],[data-job="upload"],[data-job="folder"],.rankControl,#qwenRun,#ctRun,#consult form button{display:none!important}
+#welcome #tryDemo{background:var(--ice);border-color:transparent;color:#102322}
+#welcome #tryDemo:hover{background:#9bf1db}
+#consult .askLine form{grid-template-columns:auto 1fr}
+#consultAsk{width:100%;min-width:0}
+@media(max-width:600px){.w-foot{flex-wrap:wrap;gap:2px}}

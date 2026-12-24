@@ -1,0 +1,5 @@
+A Dataset of Real-World Oscillograms from Electric Power Grids · v6 · Evdakov Aleksey, Andrey Makoldin, Aleksandr Kovalenko, Galina Filatova, Andrey Yablokov · 1600hz_sampling.7z, 56279414
+https://doi.org/10.6084/m9.figshare.28465427.v6
+https://doi.org/10.1038/s41597-026-06587-8
+https://creativecommons.org/licenses/by/4.0/
+录微选取五份记录，提取波形并生成复核结果，未分发原数据压缩包。

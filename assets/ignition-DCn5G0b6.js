@@ -1,0 +1,1 @@
+let i="Q-001";function a(e){i=e,location.hash="whatif/ignite"}function t(){return i}const o={live:"[Live Local Ollama · Real NVML Metering]",replay:"[Locked 683-Win Waveform Replay]"};let n=null;function s(e){n=e,location.hash="markets/ignite"}export{a,t as i,n as l,o as s,s as u};

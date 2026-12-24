@@ -1,0 +1,60 @@
+#map87{container-type:inline-size;--coral:#b74715;--shade:#bd601421;--accent:#0066a7;overflow-wrap:anywhere}
+html[data-theme=night] #map87{--coral:#ffc472;--shade:#ffbc5b31;--accent:#82caff}
+#map87>summary{cursor:pointer;color:var(--ink);font:650 16px/1.5 var(--head)}
+#map87>summary span{float:right;font-weight:500;font-size:13px;color:var(--green)}
+.mapIntro,.mapNote,#map87 .mapMath{font-size:13px;color:var(--sub);padding-top:12px}
+.mapMode{display:flex;align-items:center;justify-content:space-between;gap:9px 14px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--sub)}
+.mapMode b{color:var(--txt);font:600 13px var(--mono)}
+.mapMode [role=group]{display:flex;align-items:center;background:var(--back);border:1px solid var(--line);border-radius:8px;gap:3px;padding:3px}
+#map87 .mapMode button{border-color:transparent;font-weight:600;font-size:13px;flex:auto}
+#map87 .mapMode button[aria-pressed=true]{background:var(--active,#fff);border-color:var(--green);color:var(--green)}
+.mapBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,34%);align-items:center;gap:24px;padding:15px 0}
+.mapBody>*{min-width:0}
+.mapKey,.mapNav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;align-items:center}
+.mapKey{color:var(--txt);font-size:12px}
+.mapKey span{display:flex;gap:6px;align-items:center}
+.mapKey span:before{content:"";width:21px;border-top:3px solid var(--accent)}
+.mapKey span:nth-child(2):before{border-color:var(--green);border-top-style:dashed}
+.mapKey span:last-child:before{height:10px;background:var(--shade);border:1px solid var(--coral)}
+#map87 #mapPlot{margin:10px auto 14px;display:block;width:100%;height:auto;aspect-ratio:2;max-width:860px;cursor:crosshair;background:var(--panel,#fff);color:var(--sub);font:13px var(--mono)}
+#mapPlot text{fill:currentColor;stroke:none}
+#mapPlot path{fill:none;stroke:var(--line);stroke-width:1}
+#mapPlot .fillZone{fill:var(--shade);stroke:none}
+#mapPlot .cross{stroke:var(--sub);stroke-dasharray:3 4}
+#mapPlot .l0,#mapPlot .l1{stroke-width:2.4;stroke:var(--accent)}
+#mapPlot .l1{stroke:var(--green)}
+#mapPlot path.l1{stroke-dasharray:6 3}
+#mapPlot circle{fill:var(--panel,#fff)}
+#mapPlot .pin{stroke:var(--ink);stroke-width:2;fill:var(--coral)}
+#map87 button{font:500 12px/1.5 var(--head);padding:6px 9px;min-height:31px;height:auto}
+#map87 button:disabled{opacity:.45;cursor:default}
+#map87 [data-do=wide]:enabled{border-color:var(--coral);color:var(--coral)}
+.mapRead{border-left:1px solid var(--line);padding-left:20px}
+.mapInputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mapInputs label{font-size:12px;min-width:0;color:var(--sub)}
+.mapInputs input{display:block;width:100%;min-width:0;padding:8px 6px;margin-top:5px;border:1px solid var(--line);border-radius:5px;color:var(--ink);background:var(--panel,#fff);font:14px var(--mono)}
+.mapInputs input[aria-invalid=true]{border-color:var(--coral)}
+#mapState{display:block;margin:12px 0 0;border-left:3px solid;padding:7px 10px;background:var(--ok-panel,#ecf6f2);color:var(--green);font-weight:650}
+#mapState.split{color:var(--coral);background:var(--shade)}
+#mapCells article{border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}
+#mapCells article div{display:flex;flex-wrap:wrap;gap:5px;justify-content:space-between}
+#mapCells b{color:var(--accent)}
+#mapCells article+article b{color:var(--green)}
+#mapCells article p{font-size:12px;color:var(--txt);margin:5px 0}
+#mapCells button{margin:0 5px 0 0}
+.mapRead .mapNav{justify-content:space-between;padding-top:12px}
+#map87 .mapMath{border-top:1px solid var(--line)}
+#map87 .mapMath p{padding-top:6px;font-size:12px}
+@container(max-width:805px){
+ .mapBody{grid-template-columns:minmax(0,1fr);gap:15px}
+ .mapRead{padding:14px 0 0;border-left:0;border-top:1px solid var(--line)}
+}
+@container(max-width:479px){
+ .mapMode [role=group]{width:100%}
+ #map87 .mapMode button{font-size:12px;padding-inline:4px}
+ #map87>summary span{float:none;display:block;margin-top:4px}
+ #map87 #mapPlot{aspect-ratio:342/256}
+ .mapKey,.mapNav{gap:5px 6px}
+ .mapKey span:before{width:13px}
+ #map87 button{font-size:12px;padding:5px 6px}
+}

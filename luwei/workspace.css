@@ -1,0 +1,313 @@
+body.projectOn #launch{display:none!important}
+#projectView {
+ --ink:#f7f8f8;--txt:#d0d6e0;--sub:#9599a3;--line:#28292c;--hot:#05c8d1;--dim:#8a8f98;
+ --head:"Inter","Segoe UI","Noto Sans SC","Microsoft YaHei UI",sans-serif;
+ position:fixed;inset:0;background:radial-gradient(540px 460px at 0 0,#141516,transparent),#090a0b;
+ z-index:10;display:grid;grid-template-columns:288px minmax(0,1fr);align-items:stretch;color:var(--txt);
+ font:400 13px/16px var(--head);letter-spacing:-.01em;font-variant-numeric:tabular-nums;
+ color-scheme:dark;scrollbar-width:thin;scrollbar-color:#3b3c40 transparent;text-align:left
+}
+#projectView * {box-sizing:border-box;scrollbar-color:#393a3e transparent;scrollbar-width:thin}
+#projectView button,#projectView summary{
+ display:flex;align-items:center;position:relative;justify-content:flex-start;gap:6px;
+ color:inherit;padding:0 8px;margin:0;min-height:0;height:28px;
+ font:inherit;letter-spacing:inherit;text-align:left;background:transparent;
+ border:none;border-radius:6px;box-shadow:none;cursor:pointer;white-space:nowrap;transition:background-color .12s,color .12s
+}
+#projectView button span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#projectView button:enabled:hover,#projectView summary:hover {background:#ffffff0d;color:#fff}
+#projectView button:disabled{opacity:.5;cursor:default}
+#projectView button:focus-visible,#projectView summary:focus-visible,#projectView input:focus-visible,#projectView select:focus-visible,#projectView textarea:focus-visible {outline:2px solid #61b7ca;outline-offset:1px}
+#projectView :is(button,summary,.wk-path,.wk-titleIcon,.wk-find,.wk-compose) svg {
+ display:block;width:14px;height:14px;flex:0 0 auto;color:inherit;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round
+}
+#projectView button svg.i-more{stroke-width:4}
+#projectView button svg.i-chart{stroke-width:3}
+#projectView button svg.i-pulse{fill:currentColor;stroke-width:.4}
+#projectView button[aria-pressed=true] svg.i-star{stroke:#ecc842;fill:#ecc842}
+#projectView .wk-rail,#projectView .wk-side,#projectView .wk-body{min-height:0;min-width:0}
+#projectView .wk-shade,#projectView [data-job=nav]{display:none}
+#projectView .wk-shell {display:grid;grid-template-columns:48px 240px;min-height:0}
+#projectView .wk-rail{display:flex;flex-direction:column;gap:6px;align-items:center;padding-top:20px;position:relative;color:var(--dim)}
+#projectView .wk-rail:after{content:"";position:absolute;inset:0 0 0 auto;width:1px;background:linear-gradient(transparent,#ffffff1c 26%,#ffffff12 82%,transparent)}
+#projectView .wk-rail button {width:32px;height:32px;justify-content:center;border-radius:8px}
+#projectView .wk-rail [data-job=classic] {width:24px;height:24px;background:#ffffff0c;margin-bottom:8px;color:var(--txt)}
+#projectView .wk-rail [data-job=classic] svg {width:18px;height:18px;stroke-width:2.4}
+
+#projectView .wk-side {display:flex;flex-direction:column;padding:18px 0 12px}
+#projectView .wk-top {height:28px;margin-bottom:14px;display:flex;align-items:center;padding:0 12px 0 20px;gap:4px}
+#projectView .wk-top b{margin-right:auto;letter-spacing:-.13px;font-weight:560}
+#projectView .wk-top button{width:28px;justify-content:center}
+#projectView .wk-top button:last-child {border-radius:50%;background:#ffffff12;box-shadow:0 0 0 1px #ffffff24}
+#projectView .wk-left {min-height:0;overflow:auto;padding:0 12px;color:var(--sub)}
+#projectView .wk-left details {margin-top:20px}
+#projectView .wk-left button {width:100%}
+#projectView .wk-left [aria-current=true]{color:var(--ink);background:#ffffff0d}
+#projectView .wk-left [aria-current=true] .i-node{color:var(--txt)}
+#projectView details {border:0;padding:0;background:none}
+#projectView summary {list-style:none;font-weight:400;font-size:12px;line-height:16px;color:var(--dim);width:fit-content}
+#projectView summary::-webkit-details-marker{display:none}
+#projectView summary svg {width:11px;height:11px}
+#projectView details:not([open]) summary svg {transform:rotate(-90deg)}
+#projectView .wk-left small {display:block;padding:5px 8px;font-size:12px}
+#projectView .wk-body {margin:8px 8px 8px 0;background:radial-gradient(600px 300px at 0 0,#191a1c,transparent),#101112;display:flex;flex-direction:column;position:relative;border:1px solid #292a2c;border-radius:12px;overflow:hidden}
+#projectView :is(.wk-bar,.wk-path,.wk-options,.wk-tabs,.wk-tools,.wk-meta,.wk-files>div,.wk-row,.tcTop,.tcRead,.tcControl,.wk-find,.wk-composeHead,.wk-foot,.wk-entry label,.wk-machine,.wk-entry label>span) {display:flex;align-items:center;min-width:0}
+#projectView .wk-bar {height:48px;border-bottom:1px solid #ffffff12;flex:none;padding:0 12px}
+#projectView .wk-path{margin-right:auto;gap:0}
+#projectView .wk-path button {gap:9px;height:28px;min-width:0}
+#projectView .wk-path button:is([data-job=list],[data-job=summary]) svg {color:var(--hot)}
+#projectView .wk-path>svg {height:12px;width:12px;color:#8a8f98}
+#projectView .wk-path button[data-job=summary]{max-width:26vw}
+#projectView .wk-options {height:44px;flex:none;justify-content:space-between;padding:0 8px;gap:10px}
+#projectView .wk-tabs,#projectView .wk-tools{gap:6px}
+#projectView .wk-options button {border-radius:20px;box-shadow:0 0 0 1px #ffffff21;background:#ffffff10;color:#a1a3aa;padding:0 10px;font-size:12px;font-weight:510}
+#projectView .wk-options button[aria-pressed=true],#projectView .wk-options button:hover{background:#ffffff25;box-shadow:0 0 0 1px #ffffff42;color:#f9f9fa}
+#projectView .wk-tools button {color:#e2e3e6}
+#projectView .wk-tools button:nth-child(-n+2){padding:0;justify-content:center;width:28px}
+#projectView .wk-reader{overflow-y:auto;min-height:0;flex:1;scrollbar-gutter:stable both-edges;overscroll-behavior:contain}
+#projectView .wk-main{width:min(760px,100% - 64px);margin:56px auto 84px;padding:8px}
+#projectView .wk-titleIcon{height:36px;width:36px;display:grid;place-items:center;background:#103e42;color:var(--hot);border-radius:6px;margin-bottom:12px}
+#projectView .wk-titleIcon svg{height:24px;width:24px;stroke-width:2.2}
+#projectView h2{margin:0 0 4px;color:var(--ink);font:590 24px/32px var(--head);letter-spacing:-.04em;overflow-wrap:anywhere}
+#projectView .wk-lead,#projectView p{font:400 15px/24px var(--head);letter-spacing:-.01em;color:var(--txt);margin:0}
+#projectView .wk-lead {color:#f2f3f4}
+#projectView h3 {margin:24px 0 16px;color:var(--ink);font:590 19px/24px var(--head);letter-spacing:-.03em}
+#projectView .wk-meta {margin:20px -8px 24px;gap:2px;flex-wrap:wrap;color:var(--ink)}
+#projectView .wk-meta button {max-width:42%;font-weight:500}
+#projectView .wk-meta svg {color:#9b9da3}
+#projectView .wk-meta .i-check {color:#70c99b}
+#projectView .wk-meta .i-issue {color:#edbb70}
+#projectView .wk-files {margin:0 -8px}
+#projectView .wk-files>div {margin-top:6px;gap:4px;flex-wrap:wrap}
+#projectView .wk-files button {font-size:12px;line-height:16px;color:var(--txt);font-weight:500}
+#projectView .wk-files button svg {color:#9c9ea5}
+#projectView .wk-files summary {color:#aaaeb9}
+#projectView .wk-points{margin-bottom:24px}
+#projectView .wk-main>h2:first-child {margin-bottom:24px}
+#projectView :is(.wk-log,.wk-list) button{
+ display:grid;grid-template-columns:1.5fr 1fr 92px;gap:8px;height:auto;min-height:42px;border-bottom:1px solid #ffffff0d;border-radius:0;width:100%;font-size:13px;color:var(--txt)
+}
+#projectView .wk-list button svg{display:inline;vertical-align:-2px;margin-right:9px;color:var(--hot)}
+#projectView .wk-list [aria-current=true]{background:#ffffff0c}
+#projectView :is(.wk-log,.wk-list) button span:nth-child(2){color:#a0a5ae}
+#projectView :is(.wk-log,.wk-list) button > :last-child{text-align:right;font-weight:400;font-variant-numeric:tabular-nums}
+#projectView .wk-find {gap:8px;margin:8px 0 14px;padding-left:10px;border:1px solid #37383a;border-radius:7px}
+#projectView .wk-find input {border:0;background:none;box-shadow:none;flex:1;font-size:14px;color:var(--ink);height:38px;padding:0;min-width:0}
+#projectView select {font:inherit;color:#ccced3;padding:4px 6px;border:1px solid #3a3b40;background:#1c1d20;border-radius:6px;min-width:0;width:auto}
+#projectView .wk-find select,#projectView .wk-foot select {margin-right:5px;background:#1c1d20;border:none}
+#projectView .twinCursor {font-size:13px;color:var(--txt)}
+#projectView .tcTop,#projectView .tcControl{justify-content:space-between;gap:12px}
+#projectView .tcTop strong {font-weight:400}
+#projectView .tcDelta {margin:0 0 16px;color:#a3a8b1}
+#projectView .tcDelta strong {font-weight:560;color:#eceef1}
+#projectView .tcTrack {margin:14px 0}
+#projectView .tcRead {gap:9px;margin:0 0 6px}
+#projectView .tcRead b{font-weight:500;color:#79d2bc}
+#projectView .tcTrack+.tcTrack b {color:#eca75a}
+#projectView .tcRead span{margin-left:auto;font:500 13px/20px "Segoe UI",sans-serif}
+#projectView .tcTrack svg {display:block;width:100%;height:74px;cursor:crosshair;touch-action:pan-y;overflow:visible}
+#projectView .tcRead button,#projectView .tcControl button {background:#1d1f23;height:24px;color:#d9dce3;letter-spacing:0;font-size:12px;font-weight:500}
+#projectView .tcRead button:enabled:hover,#projectView .tcControl button:hover {background:#303438}
+#projectView .tcTrack small {color:#a7aab1;line-height:20px;font-size:12px;display:block}
+#projectView .tcRange {width:100%;padding:0;min-width:0;accent-color:#8ba9b4}
+#projectView .tcNote {font-size:13px;line-height:21px;color:#a7acb5;margin-top:12px}
+#projectView .wk-compose {
+ position:fixed;inset:176px 16px auto auto;margin:0; width:min(702px,100% - 32px);height:228px;max-width:none;padding:0 6px 6px;
+ background:#131415;border:0;border-radius:20px;box-shadow:inset 0 0 0 1px #ffffff1a,0 12px 64px #0009;color:#a5a8ad;
+ font:500 12px/16px var(--head);overflow:hidden
+}
+#projectView .wk-compose::backdrop{background:#0002}
+#projectView .wk-compose.wk-large {inset:10% 10% auto auto;width:80%;height:70%}
+#projectView .wk-composeHead {height:48px;gap:2px;padding:0 4px}
+#projectView .wk-composeHead button[aria-pressed=true]{color:white}
+#projectView .wk-machine{padding-left:14px;margin:0 auto 0 9px;gap:6px;border-left:1px solid #ffffff1a}
+#projectView .wk-entry{height:calc(100% - 48px);background:#1a1a1b;border-radius:14px;box-shadow:inset 0 0 0 1px #ffffff18;display:flex;flex-direction:column;padding:12px}
+#projectView .wk-compose .wk-entry label{align-items:flex-start;gap:6px;flex:1;font:400 15px/24px var(--head);color:var(--txt)}
+#projectView .wk-entry label>span{padding:0 6px;border-radius:4px;height:24px;background:#ffffff14;gap:4px;white-space:nowrap;max-width:35%;overflow:hidden}
+#projectView .wk-entry label svg{color:var(--hot)}
+#projectView #wkQuestion{background:none;color:var(--txt);font:400 15px/24px var(--head);resize:none;flex:1;height:100%;padding:0;border:0;min-width:0;box-shadow:none;outline:none}
+#projectView .wk-foot {gap:7px;height:28px;color:var(--txt)}
+#projectView .wk-foot span {margin-right:12px}
+#projectView .wk-foot small {margin-left:auto;font-size:12px;color:var(--sub)}
+#projectView .wk-foot button {border-radius:50%;background:#e8e9eb;color:#161719;width:28px;padding:0;justify-content:center}
+#projectView .wk-foot button:hover{background:#fff;color:#111}
+@media(max-width:1150px) {
+ #projectView {grid-template-columns:256px minmax(0,1fr)}
+ #projectView .wk-shell{grid-template-columns:48px 208px}
+ #projectView .wk-main{width:calc(100% - 44px);margin-top:32px}
+}
+@media(max-height:790px) and (min-width:960px){
+ #projectView .wk-main{margin-top:56px}
+ #projectView .wk-rail,#projectView .wk-left{overflow-y:auto}
+}
+@media(max-width:910px) {
+ #projectView{display:block}
+ #projectView .wk-shell{position:absolute;left:0;top:0;bottom:0;z-index:2;background:#0e0f11;display:none}
+ #projectView.navOpen .wk-shell{display:grid}
+ #projectView.navOpen .wk-shade{display:block;position:fixed;inset:0;width:100%;height:100%;background:#0009;z-index:1}
+ #projectView [data-job=nav]{display:flex}
+ #projectView .wk-body {height:100%;margin:0;border-radius:0;border:0}
+ #projectView .wk-main{margin-top:24px;width:min(760px,100% - 30px)}
+ #projectView .wk-bar {padding:0 6px}
+}
+@media(max-width:610px){
+ #projectView .wk-bar button {padding:0 6px;gap:4px}
+ #projectView .wk-options {gap:6px;padding:0 10px;height:auto;min-height:44px;flex-wrap:wrap}
+ #projectView .wk-options button {padding:0 8px}
+ #projectView .wk-tools button[data-job=mode],#projectView .wk-tools button[data-job=ask] span {display:none}
+ #projectView .wk-main {width:100%;padding-inline:17px;margin:20px auto 44px}
+ #projectView .wk-tools button[data-job=ask]{width:28px;justify-content:center}
+ #projectView .wk-tabs,#projectView .wk-tools{gap:4px}
+ #projectView .wk-meta {margin-top:12px;margin-bottom:12px}
+ #projectView .wk-meta button {max-width:60%}
+ #projectView .wk-machine {visibility:hidden;flex:1;overflow:hidden;padding:0;margin:0}
+ #projectView .wk-compose {inset:12vh 8px auto;width:calc(100% - 16px);height:250px}
+ #projectView .wk-composeHead button {font-size:12px;gap:4px;padding:0 6px}
+ #projectView .wk-foot small {font-size:0}
+ #projectView .wk-entry label {flex-direction:column}
+ #projectView .wk-entry label>span {max-width:100%;flex:none}
+ #projectView #wkQuestion {width:100%}
+ #projectView .wk-log button,#projectView .wk-list button{padding-inline:2px;grid-template-columns:1.35fr 1fr 71px;gap:3px;font-size:12px}
+ #projectView h2{font-size:23px}
+ #projectView .wk-files button {gap:3px;padding:0 6px}
+ #projectView .wk-main .wk-lead {font-size:14px}
+}
+@media(max-width:375px){
+ #projectView .wk-options button{padding-inline:6px}
+ #projectView .wk-options{padding:6px 7px}
+ #projectView .wk-path button[data-job=find]{display:none}
+ #projectView .wk-main{padding-inline:12px}
+}
+@media(max-width:900px) and (min-width:801px){#launch nav{gap:12px}#launch .lh-bar .lh-limit{gap:18px}}
+@media(max-width:500px){#launch .lh-bar nav button{font-size:13px}}
+
+#projectView .tcControl {flex-wrap:wrap;gap:6px}
+#projectView .tcControl output {margin-right:auto}
+#projectView .tcControl button:disabled {opacity:.5;cursor:default}
+#projectView .wk-main:has(.wk-titleIcon) .tcTrack {margin:6px 0}
+#projectView .wk-main:has(.wk-titleIcon) .tcTrack svg {height:50px}
+#projectView .wk-main:has(.wk-titleIcon) .tcTrack small {display:none}
+#projectView .wk-main:has(.wk-titleIcon) .tcDelta {margin:0}
+
+@media (min-width:800px) {
+ #projectView .wk-main:has(.wk-titleIcon) .tcTop {float:right}
+ #projectView .wk-main:has(.wk-titleIcon) .tcTop strong {display:none}
+ #projectView .wk-main:has(.wk-titleIcon) .tcDelta {line-height:30px}
+ #projectView .wk-main:has(.wk-titleIcon) .tcTrack {clear:both}
+}
+
+/* Shared navigation and case controls */
+body.loadingDesk:not(.onDeck){background:#101112}
+html[data-theme=night] {
+ --ix-bg:#101112;--ix-bar:#151618;--ix-fill:#191b1e;--ix-calm:#15171a;--ix-muted:#292d32;
+ --ix-active:#163536;--ix-accent:#51d4ce;--ix-hi:#69dbce;--ix-text:#f0f1f4;--ix-hair:#313337;--bar-line:#303236
+}
+html[data-theme] body:not(.inFocus) header.top #studioIntro{font-size:14px;font-weight:540;gap:0;color:var(--ix-hi);flex-shrink:0}
+html[data-theme] body:not(.inFocus) header.top #studioIntro .studioName{font:inherit}
+#projectView .wk-bar{gap:4px}
+#projectView .wk-bar>button{height:30px;font-weight:500}
+#projectView .wk-top{margin-bottom:11px;font-size:14px}
+#projectView .wk-left details{margin-top:16px}
+#projectView .wk-left button{height:31px}
+#projectView .wk-import{display:flex;gap:6px;margin:0 0 13px}
+#projectView .wk-import button{padding:0 4px;background:#ffffff0a;box-shadow:inset 0 0 0 1px #ffffff18;justify-content:center;color:var(--txt);font-weight:500}
+#projectView .wk-import [data-job=upload],#projectView .wk-bar [data-job=upload]{color:#defffb;background:#174347;box-shadow:inset 0 0 0 1px #246265}
+#projectView .wk-import button:hover,#projectView .wk-bar [data-job=upload]:hover{background:#23585a}
+#projectView .wk-bar [data-job=upload]{display:none}
+#projectView .wk-steps{display:flex;align-items:center;flex-shrink:0;border-right:1px solid var(--line);padding-right:8px;margin-right:3px}
+#projectView .wk-steps button{padding:0 6px}
+#projectView .wk-steps [data-job=list]{color:#bec1ca;font-size:12px}
+#projectView .wk-steps button:disabled{opacity:.3}
+#projectView .wk-tools button:nth-child(-n+2){width:auto;padding:0 10px}
+#projectView .wk-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#projectView .wk-files>div button,#projectView .wk-links button{font-size:13px;background:#ffffff08;color:#d5d8e0;height:30px}
+#projectView .wk-files>div button:first-child{color:#82dfd4}
+#projectView .wk-files>div button:hover,#projectView .wk-links button:hover{background:#ffffff15}
+#projectView .wk-row button,#projectView .wk-main .wk-caption{color:var(--sub);font-size:13px}
+#projectView .wk-main .wk-caption{margin:-12px 0 16px}
+#projectView .wk-log em{font-size:12px;font-style:normal;color:#f2ba79;display:block}
+#projectView .wk-log button{padding-block:6px}
+#projectView .wk-list button{min-height:52px}
+#projectView .wk-list button small{display:block;padding-left:23px;font-size:12px;line-height:16px;color:#999faa;overflow:hidden;text-overflow:ellipsis}
+#projectView .wk-list [data-state=pending]{color:#f2ba79}
+#projectView .wk-list [data-state=conflict]{color:#ff998f}
+#projectView .wk-list [data-state=consistent]{color:#7cd7c7}
+#projectView .wk-find button{color:#83dcd3}
+#projectView .wk-foot #wkCount{font:400 12px/16px var(--head);white-space:nowrap;color:#b7bac4;margin-left:auto}
+#projectView .wk-foot:has([data-job=submit]:disabled) #wkCount{color:#ffc272}
+#projectView .wk-foot small{margin-left:4px}
+#projectView .wk-rail button[aria-current=true]{background:#ffffff15;color:#fff}
+#projectView .wk-reader:focus-visible{outline:1px solid var(--hot);outline-offset:-1px}
+#projectView .wk-reader {scroll-padding:10px}
+@media(max-width:910px){
+ #projectView .wk-bar [data-job=upload]{display:flex}
+ #projectView .wk-import button,#projectView .wk-left button{height:36px}
+ #projectView .wk-main .tcRead button,#projectView .wk-main .tcControl button{height:32px}
+}
+@media(max-width:1000px){
+ #projectView .wk-tools [data-job=mode]{display:none}
+ #projectView .wk-bar{padding-inline:6px;gap:2px}
+ #projectView .wk-bar>button{padding-inline:6px}
+}
+@media(max-width:735px){
+ #projectView .wk-bar>button:is([data-job=settings],[data-job=notes]){display:none}
+ #projectView .wk-tools :is([data-job=scope],[data-job=guide]) span{display:none}
+ #projectView .wk-tools button:nth-child(-n+2){padding:0;width:30px}
+ #projectView .wk-path>button[data-job=list],#projectView .wk-path>svg{display:none}
+ #projectView .wk-steps{padding-right:3px}
+ #projectView .wk-steps button{padding-inline:3px}
+ #projectView .wk-tabs{gap:5px}
+ #projectView .wk-tabs button{font-size:12px;padding-inline:7px}
+ #projectView .wk-bar button,#projectView .wk-options button{height:32px}
+}
+@media(max-width:480px){
+ #projectView .wk-options {padding:6px 9px}
+ #projectView .wk-tools{margin-left:auto}
+ #projectView .wk-tabs button{padding-inline:6px}
+ #projectView .wk-steps button{padding-inline:2px}
+ #projectView .wk-bar>button{padding-inline:5px}
+ #projectView .wk-path{gap:0}
+ #projectView .wk-path button{padding-inline:5px}
+ #projectView .wk-path button[data-job=summary] svg{display:none}
+ #projectView .wk-bar>button svg{display:none}
+ #projectView .wk-files>div{gap:5px}
+ #projectView .wk-files>div button{padding-inline:6px;height:34px}
+ #projectView .wk-main .wk-titleIcon{margin-top:6px}
+}
+@media(max-width:374px){
+ #projectView .wk-options{padding:6px}
+ #projectView .wk-tabs{gap:4px}
+ #projectView .wk-tabs button{padding-inline:5px}
+ #projectView .wk-steps{margin-right:0}
+ #projectView .wk-path button[data-job=pin]{display:none}
+ #projectView .wk-tools button[data-job=scope]{display:none}
+ #projectView .wk-top{padding-inline:12px}
+}
+@media(min-width:800px) and (max-height:760px){
+ #projectView .wk-body .wk-main{margin-top:25px}
+ #projectView .wk-main .wk-meta{margin-top:14px;margin-bottom:16px}
+ #projectView .wk-main h3{margin-top:20px;margin-bottom:12px}
+}
+
+#projectView .wk-list button small{text-align:left}
+#projectView .wk-bar>button:focus-visible{outline-offset:0}
+#projectView .wk-compose .wk-entry label{min-height:0}
+#projectView .wk-foot span{max-width:34%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+@media(max-width:610px){
+ #projectView .wk-foot span{margin-right:0;max-width:24%}
+ #projectView .wk-foot{gap:4px}
+ #projectView .wk-foot svg.i-cpu,#projectView .wk-foot small{display:none}
+ #projectView .wk-compose{height:min(304px,80dvh)}
+ #projectView .wk-entry label>span{margin-bottom:4px}
+ #projectView .wk-entry textarea{min-height:0;margin-bottom:6px}
+}
+@media(max-width:370px){
+ html[data-theme] body:not(.inFocus) header.top #studioIntro{display:inline-flex;min-width:27px}
+ html[data-theme] body:not(.inFocus) header.top nav button:not(#download){padding-inline:3px}
+ html[data-theme] body:not(.inFocus) header.top nav{gap:2px}
+}
+
+#projectView .wk-receipt{display:flex;gap:12px;align-items:center;justify-content:space-between;line-height:20px;border-block:1px solid #ffffff16;padding:11px 0;margin-bottom:16px;color:#f0f1f3}
+#projectView .wk-receipt small{display:block;font-size:12px;color:var(--sub);overflow-wrap:anywhere}
+#projectView .wk-receipt button{background:#1d3739;color:#9be3dd;flex:none}
+#projectView .wk-receipt button:hover{background:#24484a}

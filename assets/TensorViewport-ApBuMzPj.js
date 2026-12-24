@@ -1,0 +1,1 @@
+import{r}from"./app-LmIswtBn.js";const e=matchMedia("(max-width: 720px)");function t(n){return e.addEventListener("change",n),()=>e.removeEventListener("change",n)}function s(){return r.useSyncExternalStore(t,()=>e.matches?"phone":"wide")}export{s as u};
